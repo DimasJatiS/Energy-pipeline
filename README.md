@@ -49,6 +49,30 @@ xychart-beta
 3. **Viet Nam is the outlier.** Gas generation fell by almost 60 % (48 → 20 TWh) while renewables reached 46 %, the highest share in the region.
 4. **Prices cooled after the 2022 spike.** Brent averaged $101/bbl in 2022, then $82.5, $80.5 and $69.1 in 2023–2025. Henry Hub went from $6.45/MMBtu (2022) to $3.52 (2025).
 
+## Dashboard
+
+A Streamlit app (`dashboard/`) over the same marts, with four tabs:
+
+- **Overview**: headline KPIs (Singapore gas share, Indonesia coal share, latest complete month of Brent and Henry Hub) and gas share by country.
+- **Power mix**: generation by fuel for one country, share trends, carbon intensity and gas-fired TWh across countries, plus a CSV download.
+- **Oil & gas prices**: Brent and WTI (USD/bbl), Henry Hub (USD/MMBtu) and the Brent–WTI spread, monthly.
+- **Data quality**: when the data was refreshed, whether it is live, dbt test counts and rows per raw table.
+
+It reads only a small CSV snapshot committed in `dashboard/snapshot/` (< 1 MB), so it needs no database connection and no secrets.
+
+```bash
+make snapshot SNAPSHOT_SOURCE=live   # export the marts from data/warehouse.duckdb
+make dashboard                       # http://localhost:8501
+```
+
+`make snapshot` labels the data `synthetic` unless you pass `SNAPSHOT_SOURCE=live`. Synthetic snapshots show a warning banner, so demo numbers can't pass as real ones.
+
+**Deploy (free, once):** on [Streamlit Community Cloud](https://share.streamlit.io), create a new app from repo `DimasJatiS/Energy-pipeline`, branch `main`, main file `dashboard/app.py`, Python 3.12.
+
+**Refresh:** after every successful `dbt build` on DuckDB, the daily pipeline exports a new snapshot and commits it, and Streamlit Cloud redeploys automatically. The daily commit also keeps the repo active, so GitHub doesn't disable the cron after 60 days. Shortcut: while the warehouse target is Snowflake, the snapshot is not refreshed and keeps the last DuckDB run.
+
+The design docs are in `docs/superpowers/`: PRD and spec with the ERD, an OpenAPI contract for the query layer, the UI layout, and the implementation plan.
+
 ---
 
 ## Architecture
@@ -192,7 +216,7 @@ The fixtures in `tests/fixtures/` are **synthetic** (seeded random, same shape a
 - Swap the AWS access keys for GitHub OIDC (`role-to-assume`) so no long-lived AWS secret is stored.
 - Incremental dbt models (`is_incremental()`) once history grows past a few million rows.
 - Indonesia-specific sources (ESDM / PLN statistics) via a document-extraction step, because Ember has no monthly series for Indonesia.
-- A Streamlit or Evidence dashboard on top of `mart_country_power_profile_yearly`.
+- A text-to-SQL chat tab in the dashboard, reusing the read-only query layer in `dashboard/queries.py`.
 - Singapore wholesale electricity prices (USEP), the market that drives Singapore power-retail margins.
 
 ## Repository layout
@@ -204,7 +228,8 @@ loaders/                     load: raw contracts, Snowflake COPY INTO, DuckDB lo
 transform/                   dbt project (models, seeds, generic + singular tests)
 warehouse/snowflake/         one-time Snowflake setup SQL
 infra/aws/                   IAM policies (least privilege)
-scripts/                     fixtures, offline runner, chaos injector
+scripts/                     fixtures, offline runner, chaos injector, dashboard snapshot export
+dashboard/                   Streamlit app, query layer, charts, committed CSV snapshot
 tests/                       pytest unit tests + synthetic API fixtures
 .github/workflows/           ci.yml (every push) and pipeline.yml (daily cron)
 ```
