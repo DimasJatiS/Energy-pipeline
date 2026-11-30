@@ -13,3 +13,5 @@ select
     cast(_ingested_at_utc as timestamp) as ingested_at_utc,
     _run_id                         as run_id
 from latest
+-- EIA publishes some days with no value (e.g. Henry Hub 2018-01-05): no observation, not bad data
+where value is not null

@@ -22,17 +22,17 @@ NAMES = {"IDN": "Indonesia", "SGP": "Singapore", "MYS": "Malaysia",
          "THA": "Thailand", "VNM": "Viet Nam", "PHL": "Philippines"}
 BASE_TWH_2019 = {"IDN": 300, "SGP": 53, "MYS": 175, "THA": 190, "VNM": 230, "PHL": 105}
 MIX = {  # share of generation, sums to 100
-    "IDN": {"Coal": 61, "Gas": 17, "Other Fossil": 3, "Hydro": 8, "Other Renewables": 6,
+    "IDN": {"Coal": 61, "Gas": 17, "Other fossil": 3, "Hydro": 8, "Other renewables": 6,
             "Bioenergy": 4, "Solar": 0.6, "Wind": 0.4},
-    "SGP": {"Gas": 94, "Other Fossil": 1.5, "Solar": 2.5, "Bioenergy": 2},
+    "SGP": {"Gas": 94, "Other fossil": 1.5, "Solar": 2.5, "Bioenergy": 2},
     "MYS": {"Coal": 43, "Gas": 39, "Hydro": 15, "Solar": 2, "Bioenergy": 1},
-    "THA": {"Gas": 61, "Coal": 17, "Hydro": 3, "Bioenergy": 11, "Solar": 5, "Wind": 2, "Other Fossil": 1},
-    "VNM": {"Coal": 46, "Hydro": 30, "Gas": 8, "Solar": 11, "Wind": 4, "Bioenergy": 0.5, "Other Fossil": 0.5},
-    "PHL": {"Coal": 61, "Gas": 15, "Hydro": 8, "Other Renewables": 9, "Solar": 3, "Wind": 1,
-            "Bioenergy": 1, "Other Fossil": 2},
+    "THA": {"Gas": 61, "Coal": 17, "Hydro": 3, "Bioenergy": 11, "Solar": 5, "Wind": 2, "Other fossil": 1},
+    "VNM": {"Coal": 46, "Hydro": 30, "Gas": 8, "Solar": 11, "Wind": 4, "Bioenergy": 0.5, "Other fossil": 0.5},
+    "PHL": {"Coal": 61, "Gas": 15, "Hydro": 8, "Other renewables": 9, "Solar": 3, "Wind": 1,
+            "Bioenergy": 1, "Other fossil": 2},
 }
-FOSSIL = {"Coal", "Gas", "Other Fossil"}
-EF = {"Coal": 1000, "Gas": 450, "Other Fossil": 750, "Bioenergy": 230}  # gCO2/kWh, others ~20
+FOSSIL = {"Coal", "Gas", "Other fossil"}
+EF = {"Coal": 1000, "Gas": 450, "Other fossil": 750, "Bioenergy": 230}  # gCO2/kWh, others ~20
 MONTHLY_COUNTRIES = ["SGP", "THA", "PHL"]  # Ember has no monthly series for some markets (e.g. IDN)
 
 
@@ -59,9 +59,16 @@ def gen_rows(code: str, date_str: str, total_twh: float, mix: dict[str, float]) 
         rows.append({"entity": NAMES[code], "entity_code": code, "is_aggregate_entity": False,
                      "date": date_str, "series": series, "is_aggregate_series": False,
                      "generation_twh": round(twh, 3), "share_of_generation_pct": round(share, 2)})
-    for series, twh in [("Fossil", fossil), ("Clean", clean), ("Total Generation", total_twh)]:
+    for series, twh in [("Fossil", fossil), ("Clean", clean), ("Total generation", total_twh)]:
         rows.append({"entity": NAMES[code], "entity_code": code, "is_aggregate_entity": False,
                      "date": date_str, "series": series, "is_aggregate_series": True,
+                     "generation_twh": round(twh, 3),
+                     "share_of_generation_pct": round(100 * twh / total_twh, 2)})
+    # like the real API: Net imports (negative for exporters, flagged non-aggregate) and Demand (> 100 %)
+    net = total_twh * rng.uniform(-0.03, 0.08)
+    for series, twh, agg in [("Net imports", net, False), ("Demand", total_twh + net, True)]:
+        rows.append({"entity": NAMES[code], "entity_code": code, "is_aggregate_entity": False,
+                     "date": date_str, "series": series, "is_aggregate_series": agg,
                      "generation_twh": round(twh, 3),
                      "share_of_generation_pct": round(100 * twh / total_twh, 2)})
     return rows

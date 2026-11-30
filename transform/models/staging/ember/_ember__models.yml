@@ -33,10 +33,12 @@ models:
           - not_null
           - accepted_range:
               arguments: {min_value: 0}
+              config: {where: "not is_aggregate_series"}
       - name: share_of_generation_pct
         data_tests:
           - accepted_range:
               arguments: {min_value: 0, max_value: 100}
+              config: {where: "not is_aggregate_series"}
 
   - name: stg_ember__generation_monthly
     description: Typed, de-duplicated monthly generation. Only for countries Ember covers monthly.
@@ -54,10 +56,12 @@ models:
           - not_null
           - accepted_range:
               arguments: {min_value: 0}
+              config: {where: "not is_aggregate_series"}
       - name: share_of_generation_pct
         data_tests:
           - accepted_range:
               arguments: {min_value: 0, max_value: 100}
+              config: {where: "not is_aggregate_series"}
 
   - name: stg_ember__carbon_intensity_yearly
     description: Power-sector carbon intensity per country and year.

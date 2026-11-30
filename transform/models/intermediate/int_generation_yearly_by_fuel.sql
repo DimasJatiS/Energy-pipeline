@@ -1,5 +1,5 @@
 -- Fuel-level rows only (Ember's aggregate series such as "Fossil" or
--- "Total Generation" are excluded and recomputed from fuels downstream).
+-- "Total generation" are excluded and recomputed from fuels downstream).
 select
     g.country_code,
     g.year,

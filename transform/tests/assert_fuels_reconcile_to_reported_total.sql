@@ -1,6 +1,6 @@
 {#
   Reconciliation test: our sum of fuel-level generation must match Ember's own
-  "Total Generation" aggregate within 1%. This is the classic "do the parts add
+  "Total generation" aggregate within 1%. This is the classic "do the parts add
   up to the reported whole?" check finance and ops teams expect from a pipeline.
 #}
 {{ config(severity='error', warn_if='>0', error_if='>2') }}
@@ -14,7 +14,7 @@ with fuels as (
 reported as (
     select country_code, year, generation_twh as reported_twh
     from {{ ref('stg_ember__generation_yearly') }}
-    where is_aggregate_series and fuel_series = 'Total Generation'
+    where is_aggregate_series and fuel_series = 'Total generation'
 )
 
 select
