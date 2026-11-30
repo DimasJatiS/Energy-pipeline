@@ -1,11 +1,12 @@
 PY ?= python
 WAREHOUSE_TARGET ?= duckdb
 DBT_TARGET ?= dev
+SNAPSHOT_SOURCE ?= synthetic
 # abspath: loader runs from the root, dbt from transform/, so a relative path would split them
 export DUCKDB_PATH := $(abspath $(or $(DUCKDB_PATH),data/warehouse.duckdb))
 export DBT_PROFILES_DIR ?= $(CURDIR)/transform
 
-.PHONY: install fixtures demo ingest backfill load transform freshness test lint chaos docs clean
+.PHONY: install fixtures demo ingest backfill load transform freshness snapshot test lint chaos docs clean
 
 install:            ## dev dependencies
 	$(PY) -m pip install -r requirements-dev.txt
@@ -31,6 +32,9 @@ transform:          ## seeds + models + all data tests
 
 freshness:
 	cd transform && dbt source freshness --target $(DBT_TARGET)
+
+snapshot:           ## export marts for the dashboard (SNAPSHOT_SOURCE=live for real data)
+	$(PY) scripts/export_snapshot.py --source $(SNAPSHOT_SOURCE)
 
 lint:
 	ruff check .
