@@ -1,0 +1,36 @@
+# Pipeline configuration. Everything that changes *what* we ingest lives here,
+# so adding a country or a price benchmark is a config change, not a code change.
+
+# ISO-3 codes. ASEAN markets where Keppel (Singapore power/infra) and
+# Timas Suplindo (Indonesian offshore/onshore EPCIC) operate or bid.
+countries: [IDN, SGP, MYS, THA, VNM, PHL]
+
+ember:
+  base_url: https://api.ember-energy.org/v1
+  datasets:
+    - name: generation_yearly
+      endpoint: electricity-generation/yearly
+      grain: yearly
+      lookback: 5          # years re-pulled on each incremental run (Ember revises history)
+      backfill_start: "2010"
+    - name: generation_monthly
+      endpoint: electricity-generation/monthly
+      grain: monthly
+      lookback: 24         # months
+      backfill_start: "2015-01"
+    - name: carbon_intensity_yearly
+      endpoint: carbon-intensity/yearly
+      grain: yearly
+      lookback: 5
+      backfill_start: "2010"
+
+eia:
+  base_url: https://api.eia.gov/v2
+  dataset: spot_prices_daily
+  lookback_days: 45        # re-pull window; EIA occasionally back-fills holidays/revisions
+  backfill_start: "2015-01-01"
+  page_size: 5000          # EIA v2 max rows per request
+  series:
+    - { route: petroleum/pri/spt,   series: RBRTE,   benchmark: brent }
+    - { route: petroleum/pri/spt,   series: RWTC,    benchmark: wti }
+    - { route: natural-gas/pri/fut, series: RNGWHHD, benchmark: henry_hub }

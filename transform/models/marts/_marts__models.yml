@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: mart_country_power_profile_yearly
+    description: >
+      Headline mart: one row per country and year with total generation, fuel
+      shares (fossil, coal, gas, renewables, wind+solar), carbon intensity and the
+      annual Brent / Henry Hub price backdrop. Built for questions like "which
+      ASEAN grids are growing gas-fired generation fastest?".
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, year]
+    columns:
+      - name: country_code
+        data_tests: [not_null]
+      - name: country_name
+        description: Null here means a country was added to config but not to seeds/countries.csv.
+        data_tests: [not_null]
+      - name: total_generation_twh
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments: {min_value: 0, inclusive: false}
+      - name: fossil_share_pct
+        data_tests:
+          - accepted_range: {arguments: {min_value: 0, max_value: 100.01}}
+      - name: gas_share_pct
+        data_tests:
+          - accepted_range: {arguments: {min_value: 0, max_value: 100.01}}
+      - name: coal_share_pct
+        data_tests:
+          - accepted_range: {arguments: {min_value: 0, max_value: 100.01}}
+      - name: renewable_share_pct
+        data_tests:
+          - accepted_range: {arguments: {min_value: 0, max_value: 100.01}}
+      - name: generation_growth_pct
+        description: Year-on-year change in total generation. ±50% in a year would be a data error.
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: -50, max_value: 50}
+              config: {severity: warn}
+
+  - name: fct_generation_yearly
+    description: Generation by fuel with year-on-year change. Grain = country x year x fuel.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, year, fuel_series]
+    columns:
+      - name: fuel_group
+        data_tests:
+          - accepted_values:
+              arguments: {values: [fossil, clean]}
+              config: {severity: warn}   # 'unmapped' = new Ember series; see seeds/fuel_types.csv
+
+  - name: fct_generation_monthly
+    description: Monthly generation by fuel with same-month-last-year comparison.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, month_start, fuel_series]
+
+  - name: fct_spot_prices_daily
+    description: Daily Brent, WTI and Henry Hub prices with 20-trading-day moving average.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [series_id, price_date]
+    columns:
+      - name: benchmark
+        data_tests: [not_null]
+
+  - name: mart_energy_prices_monthly
+    description: Monthly average oil & gas benchmark prices and the Brent-WTI spread.
+    columns:
+      - name: month_start
+        data_tests: [not_null, unique]
+      - name: brent_trading_days
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 23}

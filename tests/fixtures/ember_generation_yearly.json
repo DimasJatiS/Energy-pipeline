@@ -1,0 +1,4004 @@
+{
+ "stats": {
+  "timestamp": "2026-11-30T00:00:00Z",
+  "response_time_in_seconds": 0.1,
+  "rate_limit": "n/a",
+  "number_of_records": 399,
+  "query_parameters_used": {},
+  "available_metrics": [],
+  "query_value_range": "",
+  "query_all_dates_value_range": ""
+ },
+ "data": [
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 189.224,
+   "share_of_generation_pct": 60.33
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 53.549,
+   "share_of_generation_pct": 17.07
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 9.42,
+   "share_of_generation_pct": 3.0
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 25.907,
+   "share_of_generation_pct": 8.26
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 19.361,
+   "share_of_generation_pct": 6.17
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 13.073,
+   "share_of_generation_pct": 4.17
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 1.868,
+   "share_of_generation_pct": 0.6
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 1.271,
+   "share_of_generation_pct": 0.41
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 252.193,
+   "share_of_generation_pct": 80.4
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 61.48,
+   "share_of_generation_pct": 19.6
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 313.673,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 183.432,
+   "share_of_generation_pct": 60.29
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 52.239,
+   "share_of_generation_pct": 17.17
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 9.38,
+   "share_of_generation_pct": 3.08
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 24.295,
+   "share_of_generation_pct": 7.98
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 18.415,
+   "share_of_generation_pct": 6.05
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 12.615,
+   "share_of_generation_pct": 4.15
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 2.351,
+   "share_of_generation_pct": 0.77
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 1.537,
+   "share_of_generation_pct": 0.51
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 245.051,
+   "share_of_generation_pct": 80.54
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 59.212,
+   "share_of_generation_pct": 19.46
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 304.263,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 193.387,
+   "share_of_generation_pct": 60.91
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 52.388,
+   "share_of_generation_pct": 16.5
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 9.702,
+   "share_of_generation_pct": 3.06
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 25.707,
+   "share_of_generation_pct": 8.1
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 18.871,
+   "share_of_generation_pct": 5.94
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 12.44,
+   "share_of_generation_pct": 3.92
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 3.059,
+   "share_of_generation_pct": 0.96
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 1.965,
+   "share_of_generation_pct": 0.62
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 255.477,
+   "share_of_generation_pct": 80.46
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 62.043,
+   "share_of_generation_pct": 19.54
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 317.52,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 190.887,
+   "share_of_generation_pct": 58.73
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 57.357,
+   "share_of_generation_pct": 17.65
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 9.977,
+   "share_of_generation_pct": 3.07
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 26.928,
+   "share_of_generation_pct": 8.28
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 20.104,
+   "share_of_generation_pct": 6.18
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 13.249,
+   "share_of_generation_pct": 4.08
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 3.983,
+   "share_of_generation_pct": 1.23
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 2.563,
+   "share_of_generation_pct": 0.79
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 258.222,
+   "share_of_generation_pct": 79.44
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 66.827,
+   "share_of_generation_pct": 20.56
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 325.048,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 201.704,
+   "share_of_generation_pct": 59.55
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 57.792,
+   "share_of_generation_pct": 17.06
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 10.346,
+   "share_of_generation_pct": 3.05
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 27.13,
+   "share_of_generation_pct": 8.01
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 20.502,
+   "share_of_generation_pct": 6.05
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 13.134,
+   "share_of_generation_pct": 3.88
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 4.864,
+   "share_of_generation_pct": 1.44
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 3.255,
+   "share_of_generation_pct": 0.96
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 269.842,
+   "share_of_generation_pct": 79.66
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 68.884,
+   "share_of_generation_pct": 20.34
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 338.727,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 202.65,
+   "share_of_generation_pct": 58.47
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 58.91,
+   "share_of_generation_pct": 17.0
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 10.509,
+   "share_of_generation_pct": 3.03
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 28.633,
+   "share_of_generation_pct": 8.26
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 21.129,
+   "share_of_generation_pct": 6.1
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 14.09,
+   "share_of_generation_pct": 4.07
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 6.387,
+   "share_of_generation_pct": 1.84
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 4.273,
+   "share_of_generation_pct": 1.23
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 272.069,
+   "share_of_generation_pct": 78.5
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 74.513,
+   "share_of_generation_pct": 21.5
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 346.582,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 212.676,
+   "share_of_generation_pct": 58.03
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 62.809,
+   "share_of_generation_pct": 17.14
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 10.795,
+   "share_of_generation_pct": 2.95
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 29.769,
+   "share_of_generation_pct": 8.12
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 21.579,
+   "share_of_generation_pct": 5.89
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 14.576,
+   "share_of_generation_pct": 3.98
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 8.648,
+   "share_of_generation_pct": 2.36
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 5.648,
+   "share_of_generation_pct": 1.54
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 286.28,
+   "share_of_generation_pct": 78.11
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 80.22,
+   "share_of_generation_pct": 21.89
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 366.499,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 51.94,
+   "share_of_generation_pct": 94.02
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 0.837,
+   "share_of_generation_pct": 1.51
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 1.389,
+   "share_of_generation_pct": 2.51
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.075,
+   "share_of_generation_pct": 1.95
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 52.777,
+   "share_of_generation_pct": 95.54
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 2.464,
+   "share_of_generation_pct": 4.46
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 55.241,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 50.009,
+   "share_of_generation_pct": 93.33
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 0.812,
+   "share_of_generation_pct": 1.52
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 1.687,
+   "share_of_generation_pct": 3.15
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.076,
+   "share_of_generation_pct": 2.01
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 50.821,
+   "share_of_generation_pct": 94.84
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 2.762,
+   "share_of_generation_pct": 5.16
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 53.584,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 52.618,
+   "share_of_generation_pct": 92.84
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 0.812,
+   "share_of_generation_pct": 1.43
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 2.158,
+   "share_of_generation_pct": 3.81
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.088,
+   "share_of_generation_pct": 1.92
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 53.43,
+   "share_of_generation_pct": 94.27
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 3.246,
+   "share_of_generation_pct": 5.73
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 56.676,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 55.016,
+   "share_of_generation_pct": 91.87
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 0.868,
+   "share_of_generation_pct": 1.45
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 2.821,
+   "share_of_generation_pct": 4.71
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.178,
+   "share_of_generation_pct": 1.97
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 55.884,
+   "share_of_generation_pct": 93.32
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 3.999,
+   "share_of_generation_pct": 6.68
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 59.883,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 56.035,
+   "share_of_generation_pct": 90.8
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 0.911,
+   "share_of_generation_pct": 1.48
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 3.598,
+   "share_of_generation_pct": 5.83
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.166,
+   "share_of_generation_pct": 1.89
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 56.946,
+   "share_of_generation_pct": 92.28
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 4.764,
+   "share_of_generation_pct": 7.72
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 61.71,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 58.648,
+   "share_of_generation_pct": 89.67
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 0.912,
+   "share_of_generation_pct": 1.39
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 4.628,
+   "share_of_generation_pct": 7.08
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.218,
+   "share_of_generation_pct": 1.86
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 59.561,
+   "share_of_generation_pct": 91.06
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 5.846,
+   "share_of_generation_pct": 8.94
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 65.407,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 60.307,
+   "share_of_generation_pct": 88.22
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 0.941,
+   "share_of_generation_pct": 1.38
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 5.856,
+   "share_of_generation_pct": 8.57
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.252,
+   "share_of_generation_pct": 1.83
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 61.249,
+   "share_of_generation_pct": 89.6
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 7.108,
+   "share_of_generation_pct": 10.4
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 68.356,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 78.746,
+   "share_of_generation_pct": 42.46
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 73.311,
+   "share_of_generation_pct": 39.53
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 28.015,
+   "share_of_generation_pct": 15.1
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 3.549,
+   "share_of_generation_pct": 1.91
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.852,
+   "share_of_generation_pct": 1.0
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 152.056,
+   "share_of_generation_pct": 81.98
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 33.416,
+   "share_of_generation_pct": 18.02
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 185.473,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 77.107,
+   "share_of_generation_pct": 42.86
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 70.034,
+   "share_of_generation_pct": 38.93
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 26.5,
+   "share_of_generation_pct": 14.73
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 4.517,
+   "share_of_generation_pct": 2.51
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.75,
+   "share_of_generation_pct": 0.97
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 147.141,
+   "share_of_generation_pct": 81.79
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 32.768,
+   "share_of_generation_pct": 18.21
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 179.909,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 77.272,
+   "share_of_generation_pct": 41.4
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 73.659,
+   "share_of_generation_pct": 39.47
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 28.201,
+   "share_of_generation_pct": 15.11
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 5.664,
+   "share_of_generation_pct": 3.03
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.839,
+   "share_of_generation_pct": 0.99
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 150.931,
+   "share_of_generation_pct": 80.87
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 35.704,
+   "share_of_generation_pct": 19.13
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 186.636,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 80.053,
+   "share_of_generation_pct": 41.76
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 74.644,
+   "share_of_generation_pct": 38.94
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 27.745,
+   "share_of_generation_pct": 14.47
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 7.375,
+   "share_of_generation_pct": 3.85
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.885,
+   "share_of_generation_pct": 0.98
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 154.697,
+   "share_of_generation_pct": 80.7
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 37.005,
+   "share_of_generation_pct": 19.3
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 191.702,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 80.786,
+   "share_of_generation_pct": 41.07
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 75.271,
+   "share_of_generation_pct": 38.27
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 29.365,
+   "share_of_generation_pct": 14.93
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 9.419,
+   "share_of_generation_pct": 4.79
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.868,
+   "share_of_generation_pct": 0.95
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 156.056,
+   "share_of_generation_pct": 79.33
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 40.652,
+   "share_of_generation_pct": 20.67
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 196.708,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 78.902,
+   "share_of_generation_pct": 38.83
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 79.48,
+   "share_of_generation_pct": 39.12
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 30.479,
+   "share_of_generation_pct": 15.0
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 12.368,
+   "share_of_generation_pct": 6.09
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.964,
+   "share_of_generation_pct": 0.97
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 158.382,
+   "share_of_generation_pct": 77.95
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 44.811,
+   "share_of_generation_pct": 22.05
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 203.193,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 82.164,
+   "share_of_generation_pct": 39.55
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 79.473,
+   "share_of_generation_pct": 38.26
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 29.028,
+   "share_of_generation_pct": 13.97
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 15.128,
+   "share_of_generation_pct": 7.28
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.933,
+   "share_of_generation_pct": 0.93
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 161.638,
+   "share_of_generation_pct": 77.81
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 46.09,
+   "share_of_generation_pct": 22.19
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 207.727,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 122.958,
+   "share_of_generation_pct": 61.61
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 32.977,
+   "share_of_generation_pct": 16.52
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 5.943,
+   "share_of_generation_pct": 2.98
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 21.89,
+   "share_of_generation_pct": 10.97
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 9.78,
+   "share_of_generation_pct": 4.9
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 4.057,
+   "share_of_generation_pct": 2.03
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.975,
+   "share_of_generation_pct": 0.99
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 157.91,
+   "share_of_generation_pct": 79.12
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 41.671,
+   "share_of_generation_pct": 20.88
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 199.581,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 115.562,
+   "share_of_generation_pct": 59.69
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 32.521,
+   "share_of_generation_pct": 16.8
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 5.863,
+   "share_of_generation_pct": 3.03
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 20.826,
+   "share_of_generation_pct": 10.76
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 11.913,
+   "share_of_generation_pct": 6.15
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 4.963,
+   "share_of_generation_pct": 2.56
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.945,
+   "share_of_generation_pct": 1.0
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 150.029,
+   "share_of_generation_pct": 77.5
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 43.564,
+   "share_of_generation_pct": 22.5
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 193.593,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 118.962,
+   "share_of_generation_pct": 59.23
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 31.721,
+   "share_of_generation_pct": 15.79
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 5.748,
+   "share_of_generation_pct": 2.86
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 21.221,
+   "share_of_generation_pct": 10.57
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 15.3,
+   "share_of_generation_pct": 7.62
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 5.989,
+   "share_of_generation_pct": 2.98
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.915,
+   "share_of_generation_pct": 0.95
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 152.598,
+   "share_of_generation_pct": 75.97
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 48.259,
+   "share_of_generation_pct": 24.03
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 200.858,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 118.725,
+   "share_of_generation_pct": 57.79
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 31.336,
+   "share_of_generation_pct": 15.25
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 5.934,
+   "share_of_generation_pct": 2.89
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 21.701,
+   "share_of_generation_pct": 10.56
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 18.373,
+   "share_of_generation_pct": 8.94
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 7.425,
+   "share_of_generation_pct": 3.61
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.951,
+   "share_of_generation_pct": 0.95
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 152.012,
+   "share_of_generation_pct": 73.99
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 53.433,
+   "share_of_generation_pct": 26.01
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 205.445,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 115.888,
+   "share_of_generation_pct": 54.84
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 32.553,
+   "share_of_generation_pct": 15.4
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 5.853,
+   "share_of_generation_pct": 2.77
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 21.334,
+   "share_of_generation_pct": 10.1
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 24.119,
+   "share_of_generation_pct": 11.41
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 9.661,
+   "share_of_generation_pct": 4.57
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.907,
+   "share_of_generation_pct": 0.9
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 150.348,
+   "share_of_generation_pct": 71.15
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 60.967,
+   "share_of_generation_pct": 28.85
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 211.315,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 115.638,
+   "share_of_generation_pct": 53.45
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 30.634,
+   "share_of_generation_pct": 14.16
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 5.699,
+   "share_of_generation_pct": 2.63
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 21.227,
+   "share_of_generation_pct": 9.81
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 29.348,
+   "share_of_generation_pct": 13.56
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 11.956,
+   "share_of_generation_pct": 5.53
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.858,
+   "share_of_generation_pct": 0.86
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 148.129,
+   "share_of_generation_pct": 68.46
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 68.231,
+   "share_of_generation_pct": 31.54
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 216.36,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 114.662,
+   "share_of_generation_pct": 51.15
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 31.037,
+   "share_of_generation_pct": 13.85
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 5.608,
+   "share_of_generation_pct": 2.5
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 20.49,
+   "share_of_generation_pct": 9.14
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 36.09,
+   "share_of_generation_pct": 16.1
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 14.413,
+   "share_of_generation_pct": 6.43
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.873,
+   "share_of_generation_pct": 0.84
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 147.571,
+   "share_of_generation_pct": 65.83
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 76.601,
+   "share_of_generation_pct": 34.17
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 224.172,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 110.427,
+   "share_of_generation_pct": 46.61
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 69.994,
+   "share_of_generation_pct": 29.55
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 19.135,
+   "share_of_generation_pct": 8.08
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 25.83,
+   "share_of_generation_pct": 10.9
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 9.112,
+   "share_of_generation_pct": 3.85
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.206,
+   "share_of_generation_pct": 0.51
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.194,
+   "share_of_generation_pct": 0.5
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 130.756,
+   "share_of_generation_pct": 55.2
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 106.142,
+   "share_of_generation_pct": 44.8
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 236.898,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 102.259,
+   "share_of_generation_pct": 44.5
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 67.197,
+   "share_of_generation_pct": 29.24
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 17.838,
+   "share_of_generation_pct": 7.76
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 29.429,
+   "share_of_generation_pct": 12.81
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 10.911,
+   "share_of_generation_pct": 4.75
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.073,
+   "share_of_generation_pct": 0.47
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.086,
+   "share_of_generation_pct": 0.47
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 121.182,
+   "share_of_generation_pct": 52.74
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 108.609,
+   "share_of_generation_pct": 47.26
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 229.791,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 97.139,
+   "share_of_generation_pct": 41.35
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 67.007,
+   "share_of_generation_pct": 28.52
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 17.118,
+   "share_of_generation_pct": 7.29
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 37.939,
+   "share_of_generation_pct": 16.15
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 13.528,
+   "share_of_generation_pct": 5.76
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.08,
+   "share_of_generation_pct": 0.46
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.115,
+   "share_of_generation_pct": 0.47
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 115.372,
+   "share_of_generation_pct": 49.11
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 119.554,
+   "share_of_generation_pct": 50.89
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 234.926,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 98.439,
+   "share_of_generation_pct": 39.54
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 66.808,
+   "share_of_generation_pct": 26.83
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 17.221,
+   "share_of_generation_pct": 6.92
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 46.649,
+   "share_of_generation_pct": 18.74
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 17.656,
+   "share_of_generation_pct": 7.09
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.104,
+   "share_of_generation_pct": 0.44
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.102,
+   "share_of_generation_pct": 0.44
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 116.761,
+   "share_of_generation_pct": 46.9
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 132.217,
+   "share_of_generation_pct": 53.1
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 248.979,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 94.364,
+   "share_of_generation_pct": 36.1
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 66.147,
+   "share_of_generation_pct": 25.3
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 17.554,
+   "share_of_generation_pct": 6.72
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 60.163,
+   "share_of_generation_pct": 23.02
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 20.984,
+   "share_of_generation_pct": 8.03
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.127,
+   "share_of_generation_pct": 0.43
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.069,
+   "share_of_generation_pct": 0.41
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 112.986,
+   "share_of_generation_pct": 43.22
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 148.421,
+   "share_of_generation_pct": 56.78
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 261.407,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 91.972,
+   "share_of_generation_pct": 34.24
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 63.375,
+   "share_of_generation_pct": 23.6
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 16.458,
+   "share_of_generation_pct": 6.13
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 68.577,
+   "share_of_generation_pct": 25.53
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 26.117,
+   "share_of_generation_pct": 9.72
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.029,
+   "share_of_generation_pct": 0.38
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 1.051,
+   "share_of_generation_pct": 0.39
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 109.482,
+   "share_of_generation_pct": 40.76
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 159.097,
+   "share_of_generation_pct": 59.24
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 268.579,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 86.196,
+   "share_of_generation_pct": 30.72
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 60.301,
+   "share_of_generation_pct": 21.49
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 16.022,
+   "share_of_generation_pct": 5.71
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 86.112,
+   "share_of_generation_pct": 30.69
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 29.976,
+   "share_of_generation_pct": 10.68
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.013,
+   "share_of_generation_pct": 0.36
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 0.984,
+   "share_of_generation_pct": 0.35
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 103.202,
+   "share_of_generation_pct": 36.78
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 177.402,
+   "share_of_generation_pct": 63.22
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 280.604,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 66.691,
+   "share_of_generation_pct": 61.32
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 16.037,
+   "share_of_generation_pct": 14.75
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 8.562,
+   "share_of_generation_pct": 7.87
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 9.886,
+   "share_of_generation_pct": 9.09
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 3.163,
+   "share_of_generation_pct": 2.91
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 1.079,
+   "share_of_generation_pct": 0.99
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.115,
+   "share_of_generation_pct": 1.02
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 2.229,
+   "share_of_generation_pct": 2.05
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 84.957,
+   "share_of_generation_pct": 78.11
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 23.805,
+   "share_of_generation_pct": 21.89
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 108.762,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 62.852,
+   "share_of_generation_pct": 59.58
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 15.746,
+   "share_of_generation_pct": 14.93
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 8.424,
+   "share_of_generation_pct": 7.99
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 9.863,
+   "share_of_generation_pct": 9.35
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 4.097,
+   "share_of_generation_pct": 3.88
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 1.366,
+   "share_of_generation_pct": 1.29
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.06,
+   "share_of_generation_pct": 1.0
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 2.092,
+   "share_of_generation_pct": 1.98
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 80.69,
+   "share_of_generation_pct": 76.48
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 24.81,
+   "share_of_generation_pct": 23.52
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 105.499,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 65.878,
+   "share_of_generation_pct": 59.28
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 16.439,
+   "share_of_generation_pct": 14.79
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 8.963,
+   "share_of_generation_pct": 8.07
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 9.888,
+   "share_of_generation_pct": 8.9
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 4.952,
+   "share_of_generation_pct": 4.46
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 1.733,
+   "share_of_generation_pct": 1.56
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.076,
+   "share_of_generation_pct": 0.97
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 2.199,
+   "share_of_generation_pct": 1.98
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 84.515,
+   "share_of_generation_pct": 76.05
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 26.612,
+   "share_of_generation_pct": 23.95
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 111.128,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 67.962,
+   "share_of_generation_pct": 57.83
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 17.204,
+   "share_of_generation_pct": 14.64
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 9.171,
+   "share_of_generation_pct": 7.8
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 10.6,
+   "share_of_generation_pct": 9.02
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 6.785,
+   "share_of_generation_pct": 5.77
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 2.307,
+   "share_of_generation_pct": 1.96
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.189,
+   "share_of_generation_pct": 1.01
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 2.306,
+   "share_of_generation_pct": 1.96
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 87.472,
+   "share_of_generation_pct": 74.43
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 30.052,
+   "share_of_generation_pct": 25.57
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 117.524,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 69.144,
+   "share_of_generation_pct": 56.28
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 17.942,
+   "share_of_generation_pct": 14.6
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 9.809,
+   "share_of_generation_pct": 7.98
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 10.996,
+   "share_of_generation_pct": 8.95
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 8.552,
+   "share_of_generation_pct": 6.96
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 2.909,
+   "share_of_generation_pct": 2.37
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.181,
+   "share_of_generation_pct": 0.96
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 2.323,
+   "share_of_generation_pct": 1.89
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 89.409,
+   "share_of_generation_pct": 72.78
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 33.447,
+   "share_of_generation_pct": 27.22
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 122.856,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 71.562,
+   "share_of_generation_pct": 55.43
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 18.091,
+   "share_of_generation_pct": 14.01
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 9.93,
+   "share_of_generation_pct": 7.69
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 11.046,
+   "share_of_generation_pct": 8.56
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 11.153,
+   "share_of_generation_pct": 8.64
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 3.624,
+   "share_of_generation_pct": 2.81
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.192,
+   "share_of_generation_pct": 0.92
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 2.503,
+   "share_of_generation_pct": 1.94
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 92.157,
+   "share_of_generation_pct": 71.38
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 36.946,
+   "share_of_generation_pct": 28.62
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 129.103,
+   "share_of_generation_pct": 100.0
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Coal",
+   "is_aggregate_series": false,
+   "generation_twh": 72.87,
+   "share_of_generation_pct": 53.44
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Gas",
+   "is_aggregate_series": false,
+   "generation_twh": 19.362,
+   "share_of_generation_pct": 14.2
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Hydro",
+   "is_aggregate_series": false,
+   "generation_twh": 10.173,
+   "share_of_generation_pct": 7.46
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Other Renewables",
+   "is_aggregate_series": false,
+   "generation_twh": 11.148,
+   "share_of_generation_pct": 8.18
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Solar",
+   "is_aggregate_series": false,
+   "generation_twh": 14.157,
+   "share_of_generation_pct": 10.38
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Wind",
+   "is_aggregate_series": false,
+   "generation_twh": 4.771,
+   "share_of_generation_pct": 3.5
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Bioenergy",
+   "is_aggregate_series": false,
+   "generation_twh": 1.296,
+   "share_of_generation_pct": 0.95
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Other Fossil",
+   "is_aggregate_series": false,
+   "generation_twh": 2.576,
+   "share_of_generation_pct": 1.89
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Fossil",
+   "is_aggregate_series": true,
+   "generation_twh": 94.807,
+   "share_of_generation_pct": 69.53
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Clean",
+   "is_aggregate_series": true,
+   "generation_twh": 41.546,
+   "share_of_generation_pct": 30.47
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "series": "Total Generation",
+   "is_aggregate_series": true,
+   "generation_twh": 136.353,
+   "share_of_generation_pct": 100.0
+  }
+ ]
+}

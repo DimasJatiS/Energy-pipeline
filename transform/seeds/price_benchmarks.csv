@@ -1,0 +1,4 @@
+series_id,benchmark,commodity,unit,min_plausible,max_plausible
+RBRTE,brent,crude_oil,USD/bbl,0,250
+RWTC,wti,crude_oil,USD/bbl,-50,250
+RNGWHHD,henry_hub,natural_gas,USD/MMBtu,0,60

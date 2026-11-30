@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: eia
+    description: U.S. EIA Open Data API v2 daily spot prices, loaded as text columns.
+    schema: raw
+    config:
+      loaded_at_field: "cast(_ingested_at_utc as timestamp)"
+      freshness:
+        warn_after: {count: 4, period: day}    # trading days only; allow long weekends
+        error_after: {count: 10, period: day}
+    tables:
+      - name: eia_spot_prices_daily
+        description: Brent, WTI and Henry Hub daily spot prices. Append-only.

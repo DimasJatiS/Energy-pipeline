@@ -1,0 +1,28 @@
+version: 2
+
+seeds:
+  - name: fuel_types
+    description: Maps Ember fuel series to fossil/clean groups and renewable flags.
+    config:
+      column_types: {is_renewable: boolean, is_variable_renewable: boolean, display_order: integer}
+    columns:
+      - name: fuel_series
+        data_tests: [unique, not_null]
+      - name: fuel_group
+        data_tests:
+          - accepted_values:
+              arguments: {values: [fossil, clean]}
+
+  - name: countries
+    description: Countries in scope and why each matters to the target employers.
+    columns:
+      - name: country_code
+        data_tests: [unique, not_null]
+
+  - name: price_benchmarks
+    description: EIA series in scope, their units and plausible price bounds (used by tests).
+    config:
+      column_types: {min_plausible: double, max_plausible: double}
+    columns:
+      - name: series_id
+        data_tests: [unique, not_null]

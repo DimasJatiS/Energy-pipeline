@@ -1,0 +1,176 @@
+# ASEAN Energy Data Pipeline
+
+**An ELT pipeline for ASEAN power-sector data and oil & gas prices: Python → AWS S3 → Snowflake → dbt, with data-quality gates and a daily GitHub Actions schedule.**
+
+<!-- replace <your-username> after pushing to GitHub -->
+![ci](https://github.com/<your-username>/asean-energy-pipeline/actions/workflows/ci.yml/badge.svg) ![pipeline](https://github.com/<your-username>/asean-energy-pipeline/actions/workflows/pipeline.yml/badge.svg)
+
+It answers questions an energy infrastructure company or an oil & gas EPC contractor would ask every week:
+
+| Question | Who cares | Mart |
+|---|---|---|
+| How dependent is each ASEAN grid on gas and coal, and how fast is that changing? | Gas-fired power producers and retailers (e.g. Keppel's integrated power business in Singapore) | `mart_country_power_profile_yearly` |
+| Where is gas-fired generation growing in absolute TWh? That growth needs pipelines, terminals and offshore supply. | Offshore/onshore EPCIC contractors (e.g. Timas Suplindo in Indonesia) | `mart_country_power_profile_yearly.gas_generation_change_twh` |
+| What is the oil & gas price backdrop (Brent, WTI, Henry Hub), and is it moving? | Upstream capex and tender pipelines track it | `mart_energy_prices_monthly`, `fct_spot_prices_daily` |
+| How quickly are renewables and carbon intensity moving? | Decarbonisation and energy-as-a-service businesses | `mart_country_power_profile_yearly.carbon_intensity_gco2_per_kwh` |
+
+Scope: Indonesia, Singapore, Malaysia, Thailand, Viet Nam and the Philippines. You can add a country in `config/pipeline.yml` without changing any code.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Sources
+        E[Ember API<br/>generation by fuel,<br/>carbon intensity]
+        I[EIA API v2<br/>Brent, WTI,<br/>Henry Hub daily]
+    end
+    subgraph Extract["Extract (Python)"]
+        X[ingestion.cli<br/>retries · pagination ·<br/>schema contract]
+    end
+    subgraph Lake["AWS S3 (raw, immutable)"]
+        R[(raw/source/dataset/<br/>ingest_date=YYYY-MM-DD/<br/>*.ndjson + manifests)]
+    end
+    subgraph WH["Snowflake (or DuckDB)"]
+        RAW[RAW<br/>untyped text tables]
+        STG[staging<br/>typed · de-duplicated]
+        INT[intermediate]
+        MART[marts]
+    end
+    E --> X
+    I --> X
+    X --> R
+    R -- "COPY INTO<br/>external stage" --> RAW
+    RAW -- dbt --> STG --> INT --> MART
+    GH[[GitHub Actions cron<br/>06:17 WIB daily]] -. orchestrates .-> X
+    GH -.-> RAW
+    GH -.-> STG
+```
+
+**Extract → Load → Transform**, each step independent and idempotent:
+
+1. **Extract** (`ingestion/`). Calls the Ember and EIA APIs with retries and exponential backoff on 429/5xx, and paginates the EIA responses. Each response is checked against a minimal schema contract, and the records are written unchanged to S3 as NDJSON with lineage columns (`_run_id`, `_ingested_at_utc`). Files are append-only. A JSON manifest records every run.
+2. **Load** (`loaders/`). `COPY INTO` reads from an S3 external stage, using a storage integration so no AWS keys are stored in Snowflake. Snowflake's load metadata means a file is never loaded twice. The DuckDB loader gets the same guarantee from a `_load_log` table.
+3. **Transform** (`transform/`, dbt). Staging casts types and keeps the latest version of every business key. Marts compute shares, year-on-year changes, reconciliations and price aggregates. `dbt build` runs the tests node by node, so a failing test **skips every downstream model** and bad data never reaches the marts.
+
+## Data sources
+
+| Source | What | Grain | Auth | Notes |
+|---|---|---|---|---|
+| [Ember](https://ember-energy.org/data/api) `/v1/electricity-generation/{yearly,monthly}` | Generation by fuel (TWh, % share) | country × period × fuel | free API key | Monthly coverage varies. Countries that don't report monthly (e.g. Indonesia) return 0 rows, which is logged rather than treated as a failure. |
+| Ember `/v1/carbon-intensity/yearly` | gCO₂/kWh | country × year | same key | |
+| [EIA Open Data v2](https://www.eia.gov/opendata/) `petroleum/pri/spt`, `natural-gas/pri/fut` | Brent (`RBRTE`), WTI (`RWTC`), Henry Hub (`RNGWHHD`) spot | series × trading day | free API key | Max 5,000 rows per page, so responses are paginated |
+
+Check each provider's terms before publishing derived data. Ember publishes open data with attribution, and EIA data is U.S. public-domain.
+
+## Data model
+
+```
+raw.*                                    text columns + _run_id, _ingested_at_utc, _source_file
+staging.stg_ember__generation_yearly     1 row / country, year, fuel series (latest version)
+staging.stg_ember__generation_monthly    1 row / country, month, fuel series
+staging.stg_ember__carbon_intensity_yearly
+staging.stg_eia__spot_prices_daily       1 row / series, trading day
+intermediate.int_generation_yearly_by_fuel   fuel rows only, joined to fuel taxonomy seed
+intermediate.int_spot_prices_daily_enriched  joined to benchmark seed (units, plausible bounds)
+marts.mart_country_power_profile_yearly  ★ country × year: shares, growth, carbon intensity, prices
+marts.fct_generation_yearly / _monthly   fuel-level facts with YoY
+marts.fct_spot_prices_daily              prices + 20-day moving average + daily change
+marts.mart_energy_prices_monthly         monthly Brent/WTI/Henry Hub + Brent–WTI spread
+reference.fuel_types / countries / price_benchmarks   (dbt seeds)
+```
+
+Run `make docs` for the full lineage graph.
+
+## Data quality strategy
+
+There are 57 dbt tests plus Python unit tests. Each layer catches a different class of problem:
+
+| Layer | Check | Catches |
+|---|---|---|
+| Extract | Required-field contract per endpoint (`SourceError: schema drift`) | API renamed/removed a field |
+| Extract | Non-2xx after retries, unexpected JSON shape | Expired key, outage, rate limit |
+| Raw | Everything stored as text | A bad value can't break the load. It shows up as a test failure instead. |
+| Staging | `not_null`, `unique_combination_of_columns` (declared grain) | Missing values, duplicate keys after de-dup |
+| Staging | `accepted_range` (generation ≥ 0, share 0–100, intensity 0–1500, price −50–300), `not_in_future`, `accepted_values` | Unit errors, typos, parsing bugs |
+| Staging | `try_cast` → `not_null` | Non-numeric values like `"NA"` |
+| Staging | `relationships` to seeds (warn) | New Ember fuel series or a new country without reference data |
+| Business rules | `assert_fuel_shares_sum_to_100` (±1.5 pp; warn > 0, error > 2) | Dropped or double-counted fuel |
+| Business rules | `assert_fuels_reconcile_to_reported_total` (±1 %) | Our fuel totals don't match Ember's own reported total |
+| Business rules | `assert_spot_prices_within_plausible_range` (bounds in a seed) | Impossible prices. WTI is allowed to go negative because it really did on 2020-04-20. |
+| Freshness | `dbt source freshness` (EIA warn 4 d / error 10 d) | Pipeline silently stopped ingesting |
+| CI | **Chaos test**: inject broken records → `dbt build` **must fail** | Tests that never fail |
+
+Try it: `make demo && make chaos`. You'll see 4 failing tests and 26 downstream nodes skipped.
+
+## Quickstart (offline, ~2 minutes, no accounts needed)
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+make install
+make demo        # real ingestion code + fixture HTTP → data/raw → DuckDB → dbt build (71 nodes)
+make test        # ruff + pytest
+make chaos       # watch the quality gates block bad data
+make docs        # lineage graph at http://localhost:8080
+```
+
+The fixtures in `tests/fixtures/` are **synthetic** (seeded random, same shape as the real API responses). Use them for testing only, never for analysis.
+
+## Running it live
+
+1. **API keys (free).** Ember: <https://ember-energy.org/data/api>. EIA: <https://www.eia.gov/opendata/register.php>.
+   ```bash
+   cp .env.example .env   # fill in keys, then: set -a; source .env; set +a
+   make backfill          # first time: full history to data/raw
+   make load transform    # DuckDB
+   ```
+2. **AWS S3.** Create a bucket in `ap-southeast-1`, block public access, and keep default encryption on. Create an IAM user for the pipeline with `infra/aws/pipeline-writer-policy.json` (write access to `raw/` only). Set `STORAGE_BACKEND=s3` and `S3_BUCKET`.
+3. **Snowflake.** Generate a key pair for the service user:
+   ```bash
+   openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out rsa_key.p8 -nocrypt
+   openssl rsa -in rsa_key.p8 -pubout -out rsa_key.pub
+   ```
+   Run `warehouse/snowflake/setup.sql` as ACCOUNTADMIN. It creates an XS warehouse with 60 s auto-suspend, a 20-credit resource monitor, a least-privilege role, a `TYPE=SERVICE` user, the storage integration and the stage. Then create the IAM role `snowflake-energy-raw-reader` with `infra/aws/snowflake-reader-policy.json`, plus a trust policy filled in from `DESC INTEGRATION` (`infra/aws/snowflake-trust-policy.json`). Test with `list @s3_raw_stage/ember/;`.
+4. **GitHub Actions.**
+   - Secrets: `EMBER_API_KEY`, `EIA_API_KEY`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_PRIVATE_KEY` (paste the whole PEM).
+   - Variables: `S3_BUCKET`, `AWS_REGION`, and optionally `WAREHOUSE_TARGET`.
+   - Run **pipeline → Run workflow → mode: backfill** once. After that the cron runs incrementally every day. If a scheduled run fails, the workflow opens a GitHub issue labelled `pipeline-failure`.
+
+## Cost and free-tier notes (checked Nov 2026)
+
+- **AWS.** New accounts get up to $200 in credits on the Free plan, which ends after 6 months or when the credits run out. This pipeline writes a few MB a month, so S3 cost is close to zero. Set a billing alarm anyway.
+- **Snowflake.** The trial is 30 days or $400 of credits, whichever comes first. The XS warehouse with 60 s auto-suspend uses a tiny fraction of that, and the resource monitor is a hard stop.
+- **After the Snowflake trial ends**, set the repo variable `WAREHOUSE_TARGET=duckdb`. The daily job then rebuilds a DuckDB warehouse from the full S3 history and uploads it as a run artifact. The same dbt project runs on both adapters because the SQL is portable and dialect differences go through `dbt.dateadd` / `dbt.date_trunc`.
+- **GitHub.** Scheduled workflows in public repos are auto-disabled after 60 days without repository activity. Push a commit or re-enable the workflow.
+
+## Design decisions
+
+- **ELT with an immutable raw layer.** Every file in S3 is exactly what the API returned plus lineage, so history can be replayed or re-modelled without calling the APIs again.
+- **Raw columns are text; staging does the typing.** A schema surprise turns into a test failure with a clear message instead of a 3 a.m. load error.
+- **Overlapping extraction windows + de-dup in staging.** Ember and EIA revise recent history. Re-pulling the last 5 years / 24 months / 45 days and keeping the newest version per key handles revisions without any upsert logic in Python.
+- **One raw-table contract** (`loaders/contracts.py`) generates both the Snowflake `COPY INTO` SQL and the DuckDB inserts, so the two warehouses can't drift apart.
+- **Business rules live in seeds** (fuel taxonomy, plausible price bounds, why each country matters). Analysts can change them without touching SQL.
+- **Least privilege and no long-lived passwords.** S3 access is scoped to the `raw/` prefix, Snowflake reads S3 through a storage integration, and the Snowflake service user authenticates with a key pair.
+
+## What I'd add next
+
+- Swap the AWS access keys for GitHub OIDC (`role-to-assume`) so no long-lived AWS secret is stored.
+- Incremental dbt models (`is_incremental()`) once history grows past a few million rows.
+- Indonesia-specific sources (ESDM / PLN statistics) via a document-extraction step, because Ember has no monthly series for Indonesia.
+- A Streamlit or Evidence dashboard on top of `mart_country_power_profile_yearly`.
+- Singapore wholesale electricity prices (USEP), the market that drives Singapore power-retail margins.
+
+## Repository layout
+
+```
+config/pipeline.yml          what to ingest (countries, datasets, series, windows)
+ingestion/                   extract: HTTP client, Ember + EIA clients, storage, CLI
+loaders/                     load: raw contracts, Snowflake COPY INTO, DuckDB loader
+transform/                   dbt project (models, seeds, generic + singular tests)
+warehouse/snowflake/         one-time Snowflake setup SQL
+infra/aws/                   IAM policies (least privilege)
+scripts/                     fixtures, offline runner, chaos injector
+tests/                       pytest unit tests + synthetic API fixtures
+.github/workflows/           ci.yml (every push) and pipeline.yml (daily cron)
+```

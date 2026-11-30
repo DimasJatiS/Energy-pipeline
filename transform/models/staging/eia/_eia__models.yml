@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_eia__spot_prices_daily
+    description: Typed, de-duplicated daily spot prices. One row per series and trading day.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [series_id, price_date]
+    columns:
+      - name: series_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [RBRTE, RWTC, RNGWHHD]}
+      - name: price_date
+        data_tests: [not_null, not_in_future]
+      - name: price
+        description: >
+          Spot price in the source unit. Deliberately allows negatives: WTI settled
+          at -36.98 USD/bbl on 2020-04-20. Per-benchmark bounds are enforced in
+          tests/assert_spot_prices_within_plausible_range.sql.
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments: {min_value: -50, max_value: 300}

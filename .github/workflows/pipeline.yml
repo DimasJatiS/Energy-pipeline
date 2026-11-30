@@ -1,0 +1,120 @@
+name: pipeline
+
+# Daily production run: Extract (APIs -> S3) -> Load (S3 -> warehouse) -> Transform + test (dbt).
+on:
+  schedule:
+    # GitHub cron is UTC. 23:17 UTC = 06:17 WIB. Off the hour on purpose:
+    # top-of-hour schedules are the most delayed on shared runners.
+    - cron: "17 23 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: incremental (rolling window) or backfill (full history)
+        type: choice
+        options: [incremental, backfill]
+        default: incremental
+      warehouse:
+        description: snowflake (prod) or duckdb (free fallback, built from S3)
+        type: choice
+        options: [snowflake, duckdb]
+        default: snowflake
+
+concurrency:
+  group: pipeline        # never let two runs write to the warehouse at once
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write          # to open an alert issue on failure
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODE: ${{ inputs.mode || 'incremental' }}
+      WAREHOUSE_TARGET: ${{ inputs.warehouse || vars.WAREHOUSE_TARGET || 'snowflake' }}
+      STORAGE_BACKEND: s3
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      S3_PREFIX: raw
+      AWS_REGION: ${{ vars.AWS_REGION || 'ap-southeast-1' }}
+      EMBER_API_KEY: ${{ secrets.EMBER_API_KEY }}
+      EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ vars.SNOWFLAKE_USER || 'ENERGY_PIPELINE_SVC' }}
+      SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+      DUCKDB_PATH: ${{ github.workspace }}/data/warehouse.duckdb
+      DBT_PROFILES_DIR: ${{ github.workspace }}/transform
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Extract -> S3 raw
+        run: python -m ingestion.cli --mode "$MODE"
+
+      - name: Load -> ${{ env.WAREHOUSE_TARGET }} RAW
+        run: python -m loaders --target "$WAREHOUSE_TARGET"
+
+      - name: Transform + data quality tests (dbt build)
+        working-directory: transform
+        run: |
+          TARGET=$([ "$WAREHOUSE_TARGET" = "snowflake" ] && echo prod || echo dev)
+          echo "DBT_TARGET=$TARGET" >> "$GITHUB_ENV"
+          dbt build --target "$TARGET"
+
+      - name: Source freshness
+        working-directory: transform
+        run: dbt source freshness --target "$DBT_TARGET"
+
+      - name: Upload dbt artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-artifacts-${{ github.run_id }}
+          path: |
+            transform/target/run_results.json
+            transform/target/manifest.json
+            transform/target/sources.json
+            transform/logs/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Upload DuckDB warehouse (fallback mode only)
+        if: success() && env.WAREHOUSE_TARGET == 'duckdb'
+        uses: actions/upload-artifact@v4
+        with:
+          name: warehouse-duckdb
+          path: data/warehouse.duckdb
+          retention-days: 7
+
+      - name: Open an alert issue on failure
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create pipeline-failure --color B60205 --force >/dev/null
+          open=$(gh issue list --label pipeline-failure --state open --json number --jq 'length')
+          url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "$open" = "0" ]; then
+            gh issue create --label pipeline-failure \
+              --title "Scheduled pipeline failed ($(date -u +%F))" \
+              --body "Run: $url — check the failing step and the dbt-artifacts download."
+          else
+            gh issue comment "$(gh issue list --label pipeline-failure --state open --json number --jq '.[0].number')" \
+              --body "Failed again: $url"
+          fi

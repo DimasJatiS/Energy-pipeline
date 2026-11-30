@@ -1,0 +1,308 @@
+{
+ "stats": {
+  "timestamp": "2026-11-30T00:00:00Z",
+  "response_time_in_seconds": 0.1,
+  "rate_limit": "n/a",
+  "number_of_records": 42,
+  "query_parameters_used": {},
+  "available_metrics": [],
+  "query_value_range": "",
+  "query_all_dates_value_range": ""
+ },
+ "data": [
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "emissions_intensity_gco2_per_kwh": 715.3
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "emissions_intensity_gco2_per_kwh": 715.9
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "emissions_intensity_gco2_per_kwh": 718.4
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "emissions_intensity_gco2_per_kwh": 702.4
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "emissions_intensity_gco2_per_kwh": 707.4
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "emissions_intensity_gco2_per_kwh": 696.8
+  },
+  {
+   "entity": "Indonesia",
+   "entity_code": "IDN",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "emissions_intensity_gco2_per_kwh": 692.2
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "emissions_intensity_gco2_per_kwh": 439.5
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "emissions_intensity_gco2_per_kwh": 436.6
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "emissions_intensity_gco2_per_kwh": 433.7
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "emissions_intensity_gco2_per_kwh": 429.8
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "emissions_intensity_gco2_per_kwh": 425.2
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "emissions_intensity_gco2_per_kwh": 419.7
+  },
+  {
+   "entity": "Singapore",
+   "entity_code": "SGP",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "emissions_intensity_gco2_per_kwh": 413.3
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "emissions_intensity_gco2_per_kwh": 608.1
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "emissions_intensity_gco2_per_kwh": 609.4
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "emissions_intensity_gco2_per_kwh": 597.5
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "emissions_intensity_gco2_per_kwh": 598.7
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "emissions_intensity_gco2_per_kwh": 589.0
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "emissions_intensity_gco2_per_kwh": 570.8
+  },
+  {
+   "entity": "Malaysia",
+   "entity_code": "MYS",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "emissions_intensity_gco2_per_kwh": 574.1
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "emissions_intensity_gco2_per_kwh": 477.1
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "emissions_intensity_gco2_per_kwh": 471.2
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "emissions_intensity_gco2_per_kwh": 458.6
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "emissions_intensity_gco2_per_kwh": 447.1
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "emissions_intensity_gco2_per_kwh": 434.6
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "emissions_intensity_gco2_per_kwh": 415.4
+  },
+  {
+   "entity": "Thailand",
+   "entity_code": "THA",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "emissions_intensity_gco2_per_kwh": 400.9
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "emissions_intensity_gco2_per_kwh": 516.3
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "emissions_intensity_gco2_per_kwh": 493.9
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "emissions_intensity_gco2_per_kwh": 461.0
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "emissions_intensity_gco2_per_kwh": 441.4
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "emissions_intensity_gco2_per_kwh": 406.5
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "emissions_intensity_gco2_per_kwh": 385.6
+  },
+  {
+   "entity": "Viet Nam",
+   "entity_code": "VNM",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "emissions_intensity_gco2_per_kwh": 348.9
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2019",
+   "emissions_intensity_gco2_per_kwh": 701.4
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2020",
+   "emissions_intensity_gco2_per_kwh": 684.6
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2021",
+   "emissions_intensity_gco2_per_kwh": 681.0
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2022",
+   "emissions_intensity_gco2_per_kwh": 666.1
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2023",
+   "emissions_intensity_gco2_per_kwh": 650.2
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2024",
+   "emissions_intensity_gco2_per_kwh": 639.6
+  },
+  {
+   "entity": "Philippines",
+   "entity_code": "PHL",
+   "is_aggregate_entity": false,
+   "date": "2025",
+   "emissions_intensity_gco2_per_kwh": 620.6
+  }
+ ]
+}

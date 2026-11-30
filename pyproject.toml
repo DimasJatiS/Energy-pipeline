@@ -1,0 +1,16 @@
+[project]
+name = "asean-energy-pipeline"
+version = "1.0.0"
+description = "ELT pipeline for ASEAN power-sector and oil & gas price data: Python -> S3 -> Snowflake -> dbt, scheduled on GitHub Actions."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = ["transform/target", "transform/dbt_packages"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

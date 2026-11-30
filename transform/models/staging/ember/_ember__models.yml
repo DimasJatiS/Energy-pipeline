@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_ember__generation_yearly
+    description: Typed, de-duplicated yearly generation. One row per country, year and Ember series.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, year, fuel_series]
+    columns:
+      - name: country_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('countries'), field: country_code}
+      - name: year
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments: {min_value: 1990, max_value: "extract(year from current_date)"}
+      - name: fuel_series
+        data_tests:
+          - not_null
+          - relationships:
+              description: New Ember fuel series appear here first; add them to seeds/fuel_types.csv.
+              arguments: {to: ref('fuel_types'), field: fuel_series}
+              config:
+                where: "not is_aggregate_series"
+                severity: warn
+      - name: generation_twh
+        description: Electricity generated, TWh. Cannot be negative.
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments: {min_value: 0}
+      - name: share_of_generation_pct
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 100}
+
+  - name: stg_ember__generation_monthly
+    description: Typed, de-duplicated monthly generation. Only for countries Ember covers monthly.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, month_start, fuel_series]
+    columns:
+      - name: country_code
+        data_tests: [not_null]
+      - name: month_start
+        data_tests: [not_null, not_in_future]
+      - name: generation_twh
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments: {min_value: 0}
+      - name: share_of_generation_pct
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 100}
+
+  - name: stg_ember__carbon_intensity_yearly
+    description: Power-sector carbon intensity per country and year.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, year]
+    columns:
+      - name: country_code
+        data_tests: [not_null]
+      - name: year
+        data_tests: [not_null]
+      - name: carbon_intensity_gco2_per_kwh
+        description: gCO2 per kWh generated. A pure-coal grid is ~1,000; anything above 1,500 is a unit error.
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 1500}

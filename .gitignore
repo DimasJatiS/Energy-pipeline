@@ -1,0 +1,46 @@
+# --- secrets: never commit ---
+.env
+.env.*
+!.env.example
+*.p8
+*.pem
+*.key
+rsa_key*
+.aws/
+credentials*.json
+transform/.user.yml
+
+# --- local data & warehouse (rebuild with `make demo`) ---
+data/
+*.duckdb
+*.duckdb.wal
+
+# --- dbt ---
+transform/target/
+transform/dbt_packages/
+transform/logs/
+logs/
+*.log
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- OS / editors / local tools ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.omc/
+.claude/settings.local.json
+graphify-out/

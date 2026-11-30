@@ -1,0 +1,24 @@
+# All secrets come from environment variables; nothing sensitive is committed.
+# dev  = DuckDB file (local, CI, and the free fallback after the Snowflake trial)
+# prod = Snowflake (key-pair auth for the energy_pipeline_svc service user)
+asean_energy:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../data/warehouse.duckdb') }}"
+      schema: analytics
+      threads: 4
+
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'unset') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'ENERGY_PIPELINE_SVC') }}"
+      private_key: "{{ env_var('SNOWFLAKE_PRIVATE_KEY', '') }}"
+      private_key_passphrase: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PASSPHRASE', '') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'ENERGY_PIPELINE_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'ENERGY_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'ENERGY_DB') }}"
+      schema: analytics
+      threads: 4
+      query_tag: asean-energy-pipeline:dbt

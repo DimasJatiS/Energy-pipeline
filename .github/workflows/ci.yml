@@ -1,0 +1,57 @@
+name: ci
+
+# Every push / PR: lint, unit tests, and a full offline end-to-end run
+# (real ingestion code + fixture HTTP -> local raw -> DuckDB -> dbt build).
+# No secrets needed, so it also runs on forks.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STORAGE_BACKEND: local
+      DUCKDB_PATH: ${{ github.workspace }}/data/warehouse.duckdb
+      DBT_PROFILES_DIR: ${{ github.workspace }}/transform
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Offline end-to-end (ingest twice to prove de-duplication)
+        run: |
+          python scripts/run_offline.py --runs 2
+          python -m loaders --target duckdb
+
+      - name: dbt build on DuckDB
+        working-directory: transform
+        run: dbt build --target dev
+
+      - name: Data-quality gate must catch injected bad data
+        run: |
+          python scripts/inject_bad_data.py
+          python -m loaders --target duckdb
+          cd transform
+          if dbt build --target dev; then
+            echo "::error::dbt build passed on corrupted data - quality tests are not doing their job"
+            exit 1
+          fi
+          echo "Bad data was blocked as expected."
