@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 import charts
+import export
 import kpis
 import pandas as pd
 import queries
@@ -48,7 +49,7 @@ try:
     meta = queries.get_meta(SNAPSHOT_DIR)
     con = get_con(str(SNAPSHOT_DIR)).cursor()  # one cursor per run: DuckDB connections are not shared across threads
 except FileNotFoundError:
-    st.error(f"Dashboard snapshot not found in {SNAPSHOT_DIR}. Run `make transform snapshot` first.")
+    st.error("Dashboard snapshot not found. Run `make transform snapshot` first.")  # no server paths for visitors
     st.stop()
 
 if meta["source"] != "live":
@@ -64,7 +65,7 @@ names = dict(zip(countries["country_code"], countries["country_name"], strict=Tr
 ordered_codes = countries["country_code"].tolist()
 year_min, year_max = meta["coverage"]["year_min"], meta["coverage"]["year_max"]
 if year_min is None or year_max is None:
-    st.error(f"Dashboard snapshot in {SNAPSHOT_DIR} has no power-profile rows. Run `make transform snapshot` first.")
+    st.error("Dashboard snapshot has no power-profile rows. Run `make transform snapshot` first.")
     st.stop()
 
 # --- sidebar -------------------------------------------------------------------------------------
@@ -145,7 +146,7 @@ with tab_mix:
                         width="stretch")
         with st.expander("Data table"):
             st.dataframe(profile, hide_index=True)
-            st.download_button("Download CSV", profile.to_csv(index=False), file_name=f"asean_power_profile_{y0}-{y1}.csv",
+            st.download_button("Download CSV", export.to_safe_csv(profile), file_name=f"asean_power_profile_{y0}-{y1}.csv",
                                mime="text/csv")
 
 # --- Oil & gas prices ----------------------------------------------------------------------------
@@ -191,3 +192,5 @@ with tab_quality:
 
 st.divider()
 st.caption("Data: Ember (CC BY 4.0), U.S. EIA (public domain). Built with Python, dbt, DuckDB/Snowflake, GitHub Actions.")
+st.caption("Independent portfolio project, not affiliated with Keppel or Timas Suplindo. Company names describe each market's "
+           "relevance only. Not investment advice.")
