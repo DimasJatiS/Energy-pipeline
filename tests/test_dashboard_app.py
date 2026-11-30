@@ -1,0 +1,63 @@
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pytest
+from conftest import write_run_results
+from streamlit.testing.v1 import AppTest
+
+from scripts.export_snapshot import export_snapshot
+
+APP = str(Path(__file__).resolve().parent.parent / "dashboard" / "app.py")
+NOW = datetime(2024, 12, 10, tzinfo=UTC)
+
+
+def run_app(snapshot_dir, monkeypatch):
+    monkeypatch.setenv("DASHBOARD_SNAPSHOT_DIR", str(snapshot_dir))
+    return AppTest.from_file(APP, default_timeout=60).run()
+
+
+@pytest.fixture
+def snapshot_with(tiny_warehouse, tmp_path):
+    def make(source="live", statuses=("pass",)):
+        out = tmp_path / f"snap_{source}_{len(statuses)}"
+        export_snapshot(tiny_warehouse, out, source, write_run_results(tmp_path / "rr.json", list(statuses)), NOW)
+        return out
+    return make
+
+
+def test_app_renders_live_snapshot(tiny_snapshot, monkeypatch):
+    at = run_app(tiny_snapshot, monkeypatch)
+    assert not at.exception
+    assert [t.label for t in at.tabs] == ["Overview", "Power mix", "Oil & gas prices", "Data quality"]
+    metrics = {m.label: m.value for m in at.metric}
+    assert metrics["Singapore gas share"] == "91.1 %"
+    assert metrics["Indonesia coal share"] == "69.4 %"
+    assert metrics["Brent (Nov 2024)"] == "$72.00"
+    assert not at.warning
+    assert not at.error
+
+
+def test_app_warns_on_synthetic(snapshot_with, monkeypatch):
+    at = run_app(snapshot_with(source="synthetic"), monkeypatch)
+    assert not at.exception
+    assert "Synthetic test data — not real figures." in at.warning[0].value
+
+
+def test_app_missing_snapshot(tmp_path, monkeypatch):
+    at = run_app(tmp_path / "empty", monkeypatch)
+    assert not at.exception
+    assert "make transform snapshot" in at.error[0].value
+    assert not at.tabs
+
+
+def test_app_empty_selection(tiny_snapshot, monkeypatch):
+    at = run_app(tiny_snapshot, monkeypatch)
+    at.sidebar.multiselect[0].set_value([]).run()
+    assert not at.exception
+    assert "Select at least one country in the sidebar." in [i.value for i in at.info]
+
+
+def test_app_flags_failing_dbt(snapshot_with, monkeypatch):
+    at = run_app(snapshot_with(statuses=("pass", "fail")), monkeypatch)
+    assert not at.exception
+    assert "Last dbt build had failing tests — marts may be stale." in [e.value for e in at.error]

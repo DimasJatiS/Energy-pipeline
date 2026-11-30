@@ -87,3 +87,16 @@ def test_price_kpis_skip_partial_month(con):
     k = kpis.price_kpis(prices, "2024-12-10T00:00:00Z")
     assert k["brent"] == pytest.approx((72.0, -3.0)) and k["henry_hub"] == pytest.approx((2.50, 0.30))
     assert kpis.price_kpis(prices.iloc[0:0], "2024-12-10T00:00:00Z") == {"brent": (None, None), "henry_hub": (None, None)}
+
+
+def test_month_helpers(con):
+    prices = queries.get_prices_monthly(con, date(2024, 1, 1), date(2024, 12, 31))
+    assert kpis.current_month("2024-12-10T00:00:00Z") == pd.Timestamp("2024-12-01")
+    assert kpis.latest_complete_month(prices, "2024-12-10T00:00:00Z") == pd.Timestamp("2024-11-01")
+    assert kpis.latest_complete_month(prices, "2024-10-05T00:00:00Z") is None
+
+
+def test_price_window_extends_to_latest_prices_at_slider_max():
+    assert kpis.price_window(2015, 2025, 2025, "2026-11-01") == (date(2015, 1, 1), date(2026, 11, 30))
+    assert kpis.price_window(2015, 2020, 2025, "2026-11-01") == (date(2015, 1, 1), date(2020, 12, 31))
+    assert kpis.price_window(2015, 2025, 2025, None) == (date(2015, 1, 1), date(2025, 12, 31))

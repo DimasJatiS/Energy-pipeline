@@ -159,7 +159,7 @@ textColor = "#0F172A"
 borderColor = "#CBD5E1"
 
 [theme.dark]
-primaryColor = "#22C55E"
+primaryColor = "#15803D"  # white chip text 5.0:1, 3.6:1 on background
 backgroundColor = "#0F172A"
 secondaryBackgroundColor = "#1B2336"
 textColor = "#F8FAFC"

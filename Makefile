@@ -6,7 +6,7 @@ SNAPSHOT_SOURCE ?= synthetic
 export DUCKDB_PATH := $(abspath $(or $(DUCKDB_PATH),data/warehouse.duckdb))
 export DBT_PROFILES_DIR ?= $(CURDIR)/transform
 
-.PHONY: install fixtures demo ingest backfill load transform freshness snapshot test lint chaos docs clean
+.PHONY: install fixtures demo ingest backfill load transform freshness snapshot dashboard test lint chaos docs clean
 
 install:            ## dev dependencies
 	$(PY) -m pip install -r requirements-dev.txt
@@ -35,6 +35,9 @@ freshness:
 
 snapshot:           ## export marts for the dashboard (SNAPSHOT_SOURCE=live for real data)
 	$(PY) scripts/export_snapshot.py --source $(SNAPSHOT_SOURCE)
+
+dashboard:          ## Streamlit dashboard at http://localhost:8501 (reads dashboard/snapshot/)
+	streamlit run dashboard/app.py
 
 lint:
 	ruff check .

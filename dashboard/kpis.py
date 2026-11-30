@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 import pandas as pd
 
 PRICE_COLUMNS = {"brent": "brent_avg_usd_per_bbl", "henry_hub": "henry_hub_avg_usd_per_mmbtu"}
@@ -23,10 +25,22 @@ def profile_kpi(profile: pd.DataFrame, country: str, column: str) -> tuple[float
     return value, delta
 
 
+def current_month(generated_at_utc: str) -> pd.Timestamp:
+    """First day of the month the snapshot was made in (that month is still running)."""
+    return pd.Timestamp(generated_at_utc).tz_localize(None).to_period("M").to_timestamp()
+
+
+def _complete(prices: pd.DataFrame, generated_at_utc: str) -> pd.DataFrame:
+    return prices[pd.to_datetime(prices["month_start"]) < current_month(generated_at_utc)].sort_values("month_start")
+
+
+def latest_complete_month(prices: pd.DataFrame, generated_at_utc: str) -> pd.Timestamp | None:
+    complete = _complete(prices, generated_at_utc)
+    return None if complete.empty else pd.Timestamp(complete.iloc[-1]["month_start"])
+
+
 def price_kpis(prices: pd.DataFrame, generated_at_utc: str) -> dict[str, tuple[float | None, float | None]]:
-    # The month the snapshot was made in is still running: use the last complete month.
-    current_month = pd.Timestamp(generated_at_utc).tz_localize(None).to_period("M").to_timestamp()
-    complete = prices[pd.to_datetime(prices["month_start"]) < current_month].sort_values("month_start")
+    complete = _complete(prices, generated_at_utc)
     out: dict[str, tuple[float | None, float | None]] = {}
     for key, col in PRICE_COLUMNS.items():
         if complete.empty:
@@ -36,3 +50,11 @@ def price_kpis(prices: pd.DataFrame, generated_at_utc: str) -> dict[str, tuple[f
         prev = _num(complete.iloc[-2][col]) if len(complete) > 1 else None
         out[key] = (value, value - prev if value is not None and prev is not None else None)
     return out
+
+
+def price_window(year_from: int, year_to: int, year_max: int, price_month_max: str | None) -> tuple[date, date]:
+    """Prices run ahead of Ember's yearly data: at the slider's max, show prices up to the latest month."""
+    end = date(year_to, 12, 31)
+    if year_to == year_max and price_month_max:
+        end = max(end, (pd.Timestamp(price_month_max) + pd.offsets.MonthEnd(0)).date())
+    return date(year_from, 1, 1), end
