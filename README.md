@@ -1,6 +1,6 @@
 # ASEAN Energy Data Pipeline
 
-**An ELT pipeline for ASEAN power-sector data and oil & gas prices: Python → AWS S3 → Snowflake → dbt, with data-quality gates and a daily GitHub Actions schedule.**
+**An ELT pipeline for ASEAN power-sector data and oil & gas prices: Python → S3-compatible object storage (Backblaze B2 / AWS S3) → Snowflake → dbt, with data-quality gates and a daily GitHub Actions schedule.**
 
 [![ci](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/ci.yml) [![pipeline](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/pipeline.yml/badge.svg)](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/pipeline.yml)
 
@@ -14,6 +14,40 @@ It answers questions an energy infrastructure company or an oil & gas EPC contra
 | How quickly are renewables and carbon intensity moving? | Decarbonisation and energy-as-a-service businesses | `mart_country_power_profile_yearly.carbon_intensity_gco2_per_kwh` |
 
 Scope: Indonesia, Singapore, Malaysia, Thailand, Viet Nam and the Philippines. You can add a country in `config/pipeline.yml` without changing any code.
+
+## Findings (real data, Ember + EIA, pulled 2026-11-30)
+
+All numbers come from `marts.mart_country_power_profile_yearly`. Ember's latest year may still be provisional.
+
+```mermaid
+xychart-beta
+    title "Gas share of electricity generation, 2025 (%)"
+    x-axis [Singapore, Thailand, Malaysia, Philippines, Indonesia, "Viet Nam"]
+    y-axis "Share of generation (%)" 0 --> 100
+    bar [91.1, 61.5, 33.2, 16.4, 11.6, 6.0]
+```
+
+```mermaid
+xychart-beta
+    title "Indonesia: coal share of generation (%)"
+    x-axis [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    y-axis "Coal share (%)" 50 --> 72
+    line [53.3, 54.8, 58.0, 59.3, 62.2, 64.6, 64.9, 66.9, 68.4, 68.4, 69.4]
+```
+
+| Country (2025) | Gas | Coal | Renewables | gCO₂/kWh | Gas TWh 2015 → 2025 |
+|---|---|---|---|---|---|
+| Singapore | **91.1 %** | 0.9 % | 5.5 % | 497 | 47.9 → 54.8 (+6.9) |
+| Thailand | 61.5 % | 16.7 % | 21.7 % | 526 | 128.5 → 123.3 (−5.2) |
+| Malaysia | 33.2 % | 44.5 % | 21.0 % | 601 | 70.0 → 70.4 (+0.4) |
+| Philippines | 16.4 % | 55.8 % | 27.0 % | 569 | 18.9 → 21.3 (+2.4) |
+| Indonesia | 11.6 % | **69.4 %** | 15.8 % | **705** | 55.7 → 61.3 (+5.7) |
+| Viet Nam | 6.0 % | 47.8 % | **46.0 %** | 459 | 48.2 → 19.7 (**−28.5**) |
+
+1. **Singapore runs on gas.** 91 % of generation is gas-fired, and gas output rose from 47.9 to 54.8 TWh over 2015–2025. Gas supply and LNG prices drive the economics of a Singapore power business like Keppel's directly.
+2. **Indonesia went further into coal, not out of it.** Coal's share rose from 53 % to 69 % in ten years, making it the most carbon-intensive grid here (705 gCO₂/kWh). Gas generation still grew 5.7 TWh. A coal-to-gas switch at this scale would need pipelines, receiving terminals and offshore supply, which is EPCIC work of the kind Timas Suplindo does.
+3. **Viet Nam is the outlier.** Gas generation fell by almost 60 % (48 → 20 TWh) while renewables reached 46 %, the highest share in the region.
+4. **Prices cooled after the 2022 spike.** Brent averaged $101/bbl in 2022, then $82.5, $80.5 and $69.1 in 2023–2025. Henry Hub went from $6.45/MMBtu (2022) to $3.52 (2025).
 
 ---
 
