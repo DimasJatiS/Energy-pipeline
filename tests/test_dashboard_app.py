@@ -103,3 +103,13 @@ def test_app_handles_empty_profile_mart(snapshot_with, monkeypatch):
     at = run_app(snapshot_with(sql="delete from marts.mart_country_power_profile_yearly"), monkeypatch)
     assert not at.exception
     assert "make transform snapshot" in at.error[0].value
+
+
+def test_app_errors_do_not_reveal_server_paths(tmp_path, monkeypatch):
+    at = run_app(tmp_path / "empty", monkeypatch)
+    assert at.error and str(tmp_path) not in at.error[0].value
+
+
+def test_app_states_no_affiliation(tiny_snapshot, monkeypatch):
+    at = run_app(tiny_snapshot, monkeypatch)
+    assert any("not affiliated with Keppel or Timas Suplindo" in c.value for c in at.caption)

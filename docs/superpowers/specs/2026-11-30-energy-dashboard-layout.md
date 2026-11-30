@@ -135,7 +135,7 @@ and a CI chaos test that must fail on corrupted data. [README ↗]       (st.mar
 
 | State | Where | Render |
 |---|---|---|
-| Snapshot missing | whole app | `st.error("Dashboard snapshot not found in {dir}. Run \`make transform snapshot\` first.")` then `st.stop()` |
+| Snapshot missing | whole app | `st.error("Dashboard snapshot not found. Run \`make transform snapshot\` first.")` then `st.stop()` |
 | Not live data | top of page | `st.warning("Synthetic test data — not real figures.")` |
 | No countries selected | Overview, Power mix | `st.info("Select at least one country in the sidebar.")`, no charts |
 | Metric NULL | KPI tile | value `—`, no delta |

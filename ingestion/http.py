@@ -25,7 +25,25 @@ def redact(text: str) -> str:
     return _SECRET_PARAM.sub(r"\1***", text)
 
 
+class _RedactFilter(logging.Filter):
+    """urllib3 logs full request URLs (incl. ?api_key=) on retries; scrub them before any handler sees them."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        record.msg, record.args = redact(record.getMessage()), None
+        return True
+
+
+def _redact_urllib3_logs() -> None:
+    # Filters on a parent logger don't apply to records created on child loggers, so attach to each one.
+    names = ["urllib3"] + [n for n in logging.root.manager.loggerDict if n.startswith("urllib3.")]
+    for name in names:
+        lg = logging.getLogger(name)
+        if not any(isinstance(f, _RedactFilter) for f in lg.filters):
+            lg.addFilter(_RedactFilter())
+
+
 def build_session(total_retries: int = 5, backoff_factor: float = 1.5) -> requests.Session:
+    _redact_urllib3_logs()
     retry = Retry(
         total=total_retries,
         backoff_factor=backoff_factor,  # 0, 1.5, 3, 6, 12s ...

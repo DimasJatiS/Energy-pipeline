@@ -20,7 +20,7 @@
   - synthetic banner: `Synthetic test data — not real figures.`
   - empty selection: `Select at least one country in the sidebar.`
   - failing dbt: `Last dbt build had failing tests — marts may be stale.`
-  - missing snapshot: `Dashboard snapshot not found in {dir}. Run \`make transform snapshot\` first.`
+  - missing snapshot: `Dashboard snapshot not found. Run \`make transform snapshot\` first.`
 - `make snapshot` defaults to `--source synthetic`; only the pipeline (and the author, on purpose) passes `--source live`.
 - Do not use `make clean`/`make demo` in instructions for real data: they delete `data/`.
 
