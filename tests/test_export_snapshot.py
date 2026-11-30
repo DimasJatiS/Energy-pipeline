@@ -53,3 +53,13 @@ def test_export_is_deterministic(tiny_warehouse, tmp_path):
     export_snapshot(tiny_warehouse, b, "live", None, NOW)
     for f in a.iterdir():
         assert f.read_bytes() == (b / f.name).read_bytes(), f.name
+
+
+def test_refuses_live_label_on_synthetic_raw_data(tiny_warehouse, tmp_path):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    (raw / ".synthetic").write_text("written by scripts/run_offline.py\n")
+    with pytest.raises(ValueError, match="synthetic"):
+        export_snapshot(tiny_warehouse, tmp_path / "s", "live", None, NOW, raw_dir=raw)
+    assert export_snapshot(tiny_warehouse, tmp_path / "s", "synthetic", None, NOW, raw_dir=raw)["source"] == "synthetic"
+    assert export_snapshot(tiny_warehouse, tmp_path / "s2", "live", None, NOW, raw_dir=tmp_path / "no-marker")["source"] == "live"

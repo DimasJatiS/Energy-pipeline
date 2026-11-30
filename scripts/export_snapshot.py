@@ -45,9 +45,16 @@ def dbt_summary(run_results_path: Path | None) -> dict | None:
     }
 
 
-def export_snapshot(duckdb_path: Path, out_dir: Path, source: str, run_results_path: Path | None, now_utc: datetime) -> dict:
+SYNTHETIC_MARKER = ".synthetic"  # written into the raw dir by scripts/run_offline.py
+
+
+def export_snapshot(duckdb_path: Path, out_dir: Path, source: str, run_results_path: Path | None, now_utc: datetime,
+                    raw_dir: Path | None = None) -> dict:
     if source not in SOURCES:
         raise ValueError(f"source must be one of {sorted(SOURCES)}, got {source!r}")
+    if source == "live" and raw_dir is not None and (raw_dir / SYNTHETIC_MARKER).exists():
+        raise ValueError(f"{raw_dir} holds synthetic demo data ({SYNTHETIC_MARKER} marker); refusing to label it live. "
+                         "Run `make clean`, then a real backfill, or export with --source synthetic.")
     out_dir.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(duckdb_path), read_only=True)
     try:
@@ -86,8 +93,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--duckdb-path", type=Path, default=Path(os.getenv("DUCKDB_PATH", ROOT / "data" / "warehouse.duckdb")))
     p.add_argument("--out", type=Path, default=ROOT / "dashboard" / "snapshot")
     p.add_argument("--run-results", type=Path, default=ROOT / "transform" / "target" / "run_results.json")
+    p.add_argument("--raw-dir", type=Path, default=Path(os.getenv("LOCAL_DATA_DIR", ROOT / "data" / "raw")))
     args = p.parse_args(argv)
-    meta = export_snapshot(args.duckdb_path, args.out, args.source, args.run_results, datetime.now(UTC))
+    meta = export_snapshot(args.duckdb_path, args.out, args.source, args.run_results, datetime.now(UTC), raw_dir=args.raw_dir)
     print(f"snapshot written to {args.out} (source={meta['source']}, years {meta['coverage']['year_min']}-"
           f"{meta['coverage']['year_max']}, dbt={meta['dbt']})")
     return 0

@@ -61,11 +61,10 @@ A Streamlit app (`dashboard/`) over the same marts, with four tabs:
 It reads only a small CSV snapshot committed in `dashboard/snapshot/` (< 1 MB), so it needs no database connection and no secrets.
 
 ```bash
-make snapshot SNAPSHOT_SOURCE=live   # export the marts from data/warehouse.duckdb
-make dashboard                       # http://localhost:8501
+make dashboard        # http://localhost:8501, uses the committed snapshot
 ```
 
-`make snapshot` labels the data `synthetic` unless you pass `SNAPSHOT_SOURCE=live`. Synthetic snapshots show a warning banner, so demo numbers can't pass as real ones.
+To view your own demo run instead, export it with `make snapshot`. The snapshot is labelled `synthetic` and the app shows a warning banner. `git checkout dashboard/snapshot` restores the committed one. A live export (`make snapshot SNAPSHOT_SOURCE=live`) belongs after a real backfill (see "Running it live"). The export refuses `live` when `data/raw` holds the demo's `.synthetic` marker.
 
 **Deploy (free, once):** on [Streamlit Community Cloud](https://share.streamlit.io), create a new app from repo `DimasJatiS/Energy-pipeline`, branch `main`, main file `dashboard/app.py`, Python 3.12.
 
@@ -181,6 +180,7 @@ The fixtures in `tests/fixtures/` are **synthetic** (seeded random, same shape a
    cp .env.example .env   # fill in keys, then: set -a; source .env; set +a
    make backfill          # first time: full history to data/raw
    make load transform    # DuckDB
+   make snapshot SNAPSHOT_SOURCE=live   # optional: refresh the dashboard snapshot from real data
    ```
 2. **AWS S3.** Create a bucket in `ap-southeast-1`, block public access, and keep default encryption on. Create an IAM user for the pipeline with `infra/aws/pipeline-writer-policy.json` (write access to `raw/` only). Set `STORAGE_BACKEND=s3` and `S3_BUCKET`.
    **No AWS account?** Any S3-compatible store works without code changes. For example **Backblaze B2**: put the B2 keyID and applicationKey in `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`, set `AWS_ENDPOINT_URL_S3=https://s3.<region>.backblazeb2.com` and `AWS_REGION=<region>` (repo variable `S3_ENDPOINT_URL` in Actions), and use the `s3compat://` stage in `setup.sql` section 4b/5b.

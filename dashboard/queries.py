@@ -16,7 +16,30 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-TABLES = ("mart_country_power_profile_yearly", "fct_generation_yearly", "mart_energy_prices_monthly", "countries", "fuel_types")
+_D, _I, _B, _V = "DOUBLE", "INTEGER", "BOOLEAN", "VARCHAR"
+# Declared column types (spec §9 ERD). CSV type sniffing turns an empty file or an
+# all-NULL column into VARCHAR, which breaks date filters and number formatting.
+SCHEMA: dict[str, dict[str, str]] = {
+    "mart_country_power_profile_yearly": {
+        "country_code": _V, "country_name": _V, "business_relevance": _V, "year": _I, "total_generation_twh": _D,
+        "generation_growth_pct": _D, "fossil_share_pct": _D, "coal_share_pct": _D, "gas_share_pct": _D,
+        "renewable_share_pct": _D, "wind_solar_share_pct": _D, "gas_generation_twh": _D, "gas_generation_change_twh": _D,
+        "carbon_intensity_gco2_per_kwh": _D, "brent_avg_usd_per_bbl": _D, "henry_hub_avg_usd_per_mmbtu": _D,
+        "is_price_year_partial": _B,
+    },
+    "fct_generation_yearly": {
+        "country_code": _V, "year": _I, "fuel_series": _V, "fuel_group": _V, "is_renewable": _B, "generation_twh": _D,
+        "share_of_generation_pct": _D, "generation_twh_prev_year": _D, "yoy_change_twh": _D, "yoy_change_pct": _D,
+    },
+    "mart_energy_prices_monthly": {
+        "month_start": "DATE", "brent_avg_usd_per_bbl": _D, "wti_avg_usd_per_bbl": _D, "henry_hub_avg_usd_per_mmbtu": _D,
+        "brent_wti_spread_usd_per_bbl": _D, "brent_min_usd_per_bbl": _D, "brent_max_usd_per_bbl": _D,
+        "brent_trading_days": "BIGINT",
+    },
+    "countries": {"country_code": _V, "country_name": _V, "business_relevance": _V},
+    "fuel_types": {"fuel_series": _V, "fuel_group": _V, "is_renewable": _B, "is_variable_renewable": _B, "display_order": _I},
+}
+TABLES = tuple(SCHEMA)
 REQUIRED_FILES = tuple(f"{t}.csv" for t in TABLES) + ("meta.json",)
 
 
@@ -27,7 +50,8 @@ def connect(snapshot_dir: Path) -> duckdb.DuckDBPyConnection:
     con = duckdb.connect(":memory:")
     for t in TABLES:
         path = str(Path(snapshot_dir) / f"{t}.csv").replace("'", "''")  # config path, not user input
-        con.execute(f"create view {t} as select * from read_csv('{path}', header = true)")
+        types = ", ".join(f"'{c}': '{ty}'" for c, ty in SCHEMA[t].items())  # constants, not input
+        con.execute(f"create view {t} as select * from read_csv('{path}', header = true, types = {{{types}}})")
     return con
 
 

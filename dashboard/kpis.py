@@ -58,3 +58,7 @@ def price_window(year_from: int, year_to: int, year_max: int, price_month_max: s
     if year_to == year_max and price_month_max:
         end = max(end, (pd.Timestamp(price_month_max) + pd.offsets.MonthEnd(0)).date())
     return date(year_from, 1, 1), end
+
+
+def snapshot_age_days(generated_at_utc: str, now: pd.Timestamp) -> float:
+    return (pd.Timestamp(now) - pd.Timestamp(generated_at_utc)) / pd.Timedelta(days=1)

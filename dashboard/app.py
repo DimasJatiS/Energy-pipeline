@@ -1,12 +1,11 @@
 """ASEAN Energy Dashboard (Streamlit). Reads only the committed snapshot in dashboard/snapshot/.
 
-    make snapshot SNAPSHOT_SOURCE=live && make dashboard
+    make dashboard     (uses the committed snapshot; `make snapshot` exports your own, labelled synthetic)
 """
 
 from __future__ import annotations
 
 import os
-from datetime import date
 from pathlib import Path
 
 import charts
@@ -54,6 +53,9 @@ except FileNotFoundError:
 
 if meta["source"] != "live":
     st.warning("Synthetic test data — not real figures.")
+age_days = kpis.snapshot_age_days(meta["generated_at_utc"], pd.Timestamp.now(tz="UTC"))
+if age_days > 2:  # spec §4: the cron refreshes daily, so older data means the pipeline stopped
+    st.warning(f"Data is {int(age_days)} days old — the daily refresh may have stopped.")
 
 countries = queries.list_countries(con)
 countries["rank"] = [FOCUS.index(c) if c in FOCUS else len(FOCUS) for c in countries["country_code"]]
@@ -61,6 +63,9 @@ countries = countries.sort_values(["rank", "country_name"])
 names = dict(zip(countries["country_code"], countries["country_name"], strict=True))
 ordered_codes = countries["country_code"].tolist()
 year_min, year_max = meta["coverage"]["year_min"], meta["coverage"]["year_max"]
+if year_min is None or year_max is None:
+    st.error(f"Dashboard snapshot in {SNAPSHOT_DIR} has no power-profile rows. Run `make transform snapshot` first.")
+    st.stop()
 
 # --- sidebar -------------------------------------------------------------------------------------
 st.sidebar.title("ASEAN Energy Dashboard")
@@ -80,7 +85,8 @@ dbt = meta.get("dbt")
 status = f"Updated {fmt_ts(meta['generated_at_utc'])} UTC · {meta['source']} data"
 st.caption(status + (f" · {dbt['pass']} tests passed" if dbt else ""))
 
-all_prices = queries.get_prices_monthly(con, date(year_min, 1, 1), date(year_max + 1, 12, 31))
+price_month_max = meta["coverage"]["price_month_max"]
+all_prices = queries.get_prices_monthly(con, *kpis.price_window(year_min, year_max, year_max, price_month_max))
 current_month = kpis.current_month(meta["generated_at_utc"])
 
 tab_overview, tab_mix, tab_prices, tab_quality = st.tabs(["Overview", "Power mix", "Oil & gas prices", "Data quality"])
@@ -144,7 +150,7 @@ with tab_mix:
 
 # --- Oil & gas prices ----------------------------------------------------------------------------
 with tab_prices:
-    prices = queries.get_prices_monthly(con, *kpis.price_window(y0, y1, year_max, meta["coverage"]["price_month_max"]))
+    prices = queries.get_prices_monthly(con, *kpis.price_window(y0, y1, year_max, price_month_max))
     if prices.empty:
         st.info(f"No price data for {y0}–{y1}.")
     else:
@@ -168,7 +174,7 @@ with tab_quality:
         if dbt["error"] > 0:
             st.error(FAILING_DBT)
         else:
-            st.success(f"Last dbt build passed · {fmt_ts(dbt['generated_at'])} UTC")
+            st.success(f"dbt build for this snapshot passed · {fmt_ts(dbt['generated_at'])} UTC")
         q1, q2, q3, q4 = st.columns(4)
         q1.metric("Tests passed", dbt["pass"], border=True)
         q2.metric("Warnings", dbt["warn"], border=True)

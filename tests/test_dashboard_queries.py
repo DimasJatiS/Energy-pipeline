@@ -100,3 +100,19 @@ def test_price_window_extends_to_latest_prices_at_slider_max():
     assert kpis.price_window(2015, 2025, 2025, "2026-11-01") == (date(2015, 1, 1), date(2026, 11, 30))
     assert kpis.price_window(2015, 2020, 2025, "2026-11-01") == (date(2015, 1, 1), date(2020, 12, 31))
     assert kpis.price_window(2015, 2025, 2025, None) == (date(2015, 1, 1), date(2025, 12, 31))
+
+
+def test_empty_and_all_null_csvs_keep_declared_types(tiny_snapshot):
+    prices = tiny_snapshot / "mart_energy_prices_monthly.csv"
+    prices.write_text(prices.read_text().splitlines()[0] + "\n")  # header only
+    con = queries.connect(tiny_snapshot)
+    assert queries.get_prices_monthly(con, date(2024, 1, 1), date(2024, 12, 31)).empty
+    con.execute("create table t as select * from mart_country_power_profile_yearly")
+    con.execute("update t set gas_share_pct = null")
+    con.execute(f"copy t to '{tiny_snapshot / 'mart_country_power_profile_yearly.csv'}' (header)")
+    df = queries.get_power_profile(queries.connect(tiny_snapshot), ["IDN"], 2023, 2024)
+    assert pd.api.types.is_float_dtype(df["gas_share_pct"])
+
+
+def test_snapshot_age_days():
+    assert kpis.snapshot_age_days("2024-12-10T00:00:00Z", pd.Timestamp("2024-12-13T12:00:00Z")) == pytest.approx(3.5)

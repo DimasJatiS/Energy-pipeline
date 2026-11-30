@@ -24,13 +24,15 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write        # to commit the refreshed dashboard snapshot
+  contents: read         # only the publish-snapshot job below gets write access
   issues: write          # to open an alert issue on failure
 
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      snapshot: ${{ steps.snapshot.outputs.exported }}
     env:
       MODE: ${{ inputs.mode || 'incremental' }}
       WAREHOUSE_TARGET: ${{ inputs.warehouse || vars.WAREHOUSE_TARGET || 'snowflake' }}
@@ -76,18 +78,19 @@ jobs:
 
       # Right after dbt build, so meta.json reports this build's test results.
       - name: Export dashboard snapshot
+        id: snapshot
         if: env.WAREHOUSE_TARGET == 'duckdb'
-        run: python scripts/export_snapshot.py --source live
-
-      - name: Commit dashboard snapshot
-        if: env.WAREHOUSE_TARGET == 'duckdb' && github.ref == 'refs/heads/main'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dashboard/snapshot
-          git diff --cached --quiet && exit 0
-          git commit -m "chore(snapshot): refresh dashboard data [skip ci]"
-          git pull --rebase && git push
+          python scripts/export_snapshot.py --source live
+          echo "exported=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload dashboard snapshot
+        if: steps.snapshot.outputs.exported == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-snapshot
+          path: dashboard/snapshot/
+          retention-days: 1
 
       - name: Source freshness
         working-directory: transform
@@ -130,3 +133,28 @@ jobs:
             gh issue comment "$(gh issue list --label pipeline-failure --state open --json number --jq '.[0].number')" \
               --body "Failed again: $url"
           fi
+
+  # Separate job: the push token never shares a runner with pip-installed or ingestion code.
+  publish-snapshot:
+    needs: run
+    if: needs.run.outputs.snapshot == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dashboard-snapshot
+          path: dashboard/snapshot
+
+      - name: Commit dashboard snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard/snapshot
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(snapshot): refresh dashboard data [skip ci]"
+          git pull --rebase && git push
