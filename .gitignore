@@ -10,6 +10,7 @@ rsa_key*
 .aws/
 credentials*.json
 transform/.user.yml
+.streamlit/secrets.toml
 
 # --- local data & warehouse (rebuild with `make demo`) ---
 data/

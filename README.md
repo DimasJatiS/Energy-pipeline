@@ -1,6 +1,6 @@
 # ASEAN Energy Data Pipeline
 
-**An ELT pipeline for ASEAN power-sector data and oil & gas prices: Python → AWS S3 → Snowflake → dbt, with data-quality gates and a daily GitHub Actions schedule.**
+**An ELT pipeline for ASEAN power-sector data and oil & gas prices: Python → S3-compatible object storage (Backblaze B2 / AWS S3) → Snowflake → dbt, with data-quality gates and a daily GitHub Actions schedule.**
 
 [![ci](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/ci.yml) [![pipeline](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/pipeline.yml/badge.svg)](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/pipeline.yml)
 
@@ -14,6 +14,63 @@ It answers questions an energy infrastructure company or an oil & gas EPC contra
 | How quickly are renewables and carbon intensity moving? | Decarbonisation and energy-as-a-service businesses | `mart_country_power_profile_yearly.carbon_intensity_gco2_per_kwh` |
 
 Scope: Indonesia, Singapore, Malaysia, Thailand, Viet Nam and the Philippines. You can add a country in `config/pipeline.yml` without changing any code.
+
+## Findings (real data, Ember + EIA, pulled 2026-11-30)
+
+All numbers come from `marts.mart_country_power_profile_yearly`. Ember's latest year may still be provisional.
+
+```mermaid
+xychart-beta
+    title "Gas share of electricity generation, 2025 (%)"
+    x-axis [Singapore, Thailand, Malaysia, Philippines, Indonesia, "Viet Nam"]
+    y-axis "Share of generation (%)" 0 --> 100
+    bar [91.1, 61.5, 33.2, 16.4, 11.6, 6.0]
+```
+
+```mermaid
+xychart-beta
+    title "Indonesia: coal share of generation (%)"
+    x-axis [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    y-axis "Coal share (%)" 50 --> 72
+    line [53.3, 54.8, 58.0, 59.3, 62.2, 64.6, 64.9, 66.9, 68.4, 68.4, 69.4]
+```
+
+| Country (2025) | Gas | Coal | Renewables | gCO₂/kWh | Gas TWh 2015 → 2025 |
+|---|---|---|---|---|---|
+| Singapore | **91.1 %** | 0.9 % | 5.5 % | 497 | 47.9 → 54.8 (+6.9) |
+| Thailand | 61.5 % | 16.7 % | 21.7 % | 526 | 128.5 → 123.3 (−5.2) |
+| Malaysia | 33.2 % | 44.5 % | 21.0 % | 601 | 70.0 → 70.4 (+0.4) |
+| Philippines | 16.4 % | 55.8 % | 27.0 % | 569 | 18.9 → 21.3 (+2.4) |
+| Indonesia | 11.6 % | **69.4 %** | 15.8 % | **705** | 55.7 → 61.3 (+5.7) |
+| Viet Nam | 6.0 % | 47.8 % | **46.0 %** | 459 | 48.2 → 19.7 (**−28.5**) |
+
+1. **Singapore runs on gas.** 91 % of generation is gas-fired, and gas output rose from 47.9 to 54.8 TWh over 2015–2025. Gas supply and LNG prices drive the economics of a Singapore power business like Keppel's directly.
+2. **Indonesia went further into coal, not out of it.** Coal's share rose from 53 % to 69 % in ten years, making it the most carbon-intensive grid here (705 gCO₂/kWh). Gas generation still grew 5.7 TWh. A coal-to-gas switch at this scale would need pipelines, receiving terminals and offshore supply, which is EPCIC work of the kind Timas Suplindo does.
+3. **Viet Nam is the outlier.** Gas generation fell by almost 60 % (48 → 20 TWh) while renewables reached 46 %, the highest share in the region.
+4. **Prices cooled after the 2022 spike.** Brent averaged $101/bbl in 2022, then $82.5, $80.5 and $69.1 in 2023–2025. Henry Hub went from $6.45/MMBtu (2022) to $3.52 (2025).
+
+## Dashboard
+
+A Streamlit app (`dashboard/`) over the same marts, with four tabs:
+
+- **Overview**: headline KPIs (Singapore gas share, Indonesia coal share, latest complete month of Brent and Henry Hub) and gas share by country.
+- **Power mix**: generation by fuel for one country, share trends, carbon intensity and gas-fired TWh across countries, plus a CSV download.
+- **Oil & gas prices**: Brent and WTI (USD/bbl), Henry Hub (USD/MMBtu) and the Brent–WTI spread, monthly.
+- **Data quality**: when the data was refreshed, whether it is live, dbt test counts and rows per raw table.
+
+It reads only a small CSV snapshot committed in `dashboard/snapshot/` (< 1 MB), so it needs no database connection and no secrets.
+
+```bash
+make dashboard        # http://localhost:8501, uses the committed snapshot
+```
+
+To view your own demo run instead, export it with `make snapshot`. The snapshot is labelled `synthetic` and the app shows a warning banner. `git checkout dashboard/snapshot` restores the committed one. A live export (`make snapshot SNAPSHOT_SOURCE=live`) belongs after a real backfill (see "Running it live"). The export refuses `live` when `data/raw` holds the demo's `.synthetic` marker.
+
+**Deploy (free, once):** on [Streamlit Community Cloud](https://share.streamlit.io), create a new app from repo `DimasJatiS/Energy-pipeline`, branch `main`, main file `dashboard/app.py`, Python 3.12.
+
+**Refresh:** after every successful `dbt build` on DuckDB, the daily pipeline exports a new snapshot and commits it, and Streamlit Cloud redeploys automatically. The daily commit also keeps the repo active, so GitHub doesn't disable the cron after 60 days. Shortcut: while the warehouse target is Snowflake, the snapshot is not refreshed and keeps the last DuckDB run.
+
+The design docs are in `docs/superpowers/`: PRD and spec with the ERD, an OpenAPI contract for the query layer, the UI layout, and the implementation plan.
 
 ---
 
@@ -123,6 +180,7 @@ The fixtures in `tests/fixtures/` are **synthetic** (seeded random, same shape a
    cp .env.example .env   # fill in keys, then: set -a; source .env; set +a
    make backfill          # first time: full history to data/raw
    make load transform    # DuckDB
+   make snapshot SNAPSHOT_SOURCE=live   # optional: refresh the dashboard snapshot from real data
    ```
 2. **AWS S3.** Create a bucket in `ap-southeast-1`, block public access, and keep default encryption on. Create an IAM user for the pipeline with `infra/aws/pipeline-writer-policy.json` (write access to `raw/` only). Set `STORAGE_BACKEND=s3` and `S3_BUCKET`.
    **No AWS account?** Any S3-compatible store works without code changes. For example **Backblaze B2**: put the B2 keyID and applicationKey in `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`, set `AWS_ENDPOINT_URL_S3=https://s3.<region>.backblazeb2.com` and `AWS_REGION=<region>` (repo variable `S3_ENDPOINT_URL` in Actions), and use the `s3compat://` stage in `setup.sql` section 4b/5b.
@@ -158,7 +216,7 @@ The fixtures in `tests/fixtures/` are **synthetic** (seeded random, same shape a
 - Swap the AWS access keys for GitHub OIDC (`role-to-assume`) so no long-lived AWS secret is stored.
 - Incremental dbt models (`is_incremental()`) once history grows past a few million rows.
 - Indonesia-specific sources (ESDM / PLN statistics) via a document-extraction step, because Ember has no monthly series for Indonesia.
-- A Streamlit or Evidence dashboard on top of `mart_country_power_profile_yearly`.
+- A text-to-SQL chat tab in the dashboard, reusing the read-only query layer in `dashboard/queries.py`.
 - Singapore wholesale electricity prices (USEP), the market that drives Singapore power-retail margins.
 
 ## Repository layout
@@ -170,7 +228,8 @@ loaders/                     load: raw contracts, Snowflake COPY INTO, DuckDB lo
 transform/                   dbt project (models, seeds, generic + singular tests)
 warehouse/snowflake/         one-time Snowflake setup SQL
 infra/aws/                   IAM policies (least privilege)
-scripts/                     fixtures, offline runner, chaos injector
+scripts/                     fixtures, offline runner, chaos injector, dashboard snapshot export
+dashboard/                   Streamlit app, query layer, charts, committed CSV snapshot
 tests/                       pytest unit tests + synthetic API fixtures
 .github/workflows/           ci.yml (every push) and pipeline.yml (daily cron)
 ```

@@ -1,0 +1,10 @@
+fuel_series,fuel_group,is_renewable,is_variable_renewable,display_order
+Coal,fossil,false,false,1
+Gas,fossil,false,false,2
+Other fossil,fossil,false,false,3
+Nuclear,clean,false,false,4
+Hydro,clean,true,false,5
+Bioenergy,clean,true,false,6
+Other renewables,clean,true,false,7
+Solar,clean,true,true,8
+Wind,clean,true,true,9

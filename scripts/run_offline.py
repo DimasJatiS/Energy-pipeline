@@ -75,6 +75,10 @@ def main() -> int:
                               callback=eia_callback)
             # backfill so the fixed-date fixtures fall inside the extraction window
             code |= cli.main(["--mode", "backfill"])
+    if os.environ["STORAGE_BACKEND"] == "local":
+        from ingestion.settings import load_settings
+        # lets scripts/export_snapshot.py refuse to label this data "live"
+        (load_settings().local_data_dir / ".synthetic").write_text("synthetic fixture data from scripts/run_offline.py\n")
     return code
 
 

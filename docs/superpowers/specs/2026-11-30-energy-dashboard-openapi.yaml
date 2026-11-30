@@ -1,0 +1,234 @@
+openapi: 3.1.0
+info:
+  title: ASEAN Energy Dashboard — data access contract
+  version: 1.0.0
+  description: |
+    Contract of `dashboard/queries.py`. Each operationId is a Python function with the
+    same name; query parameters are its arguments. v1 serves no HTTP: the Streamlit app
+    calls the functions directly. The same contract can later back a FastAPI layer or the
+    tool definitions of a text-to-SQL chatbot without changing the query layer.
+    All data is read-only and comes from the committed snapshot in `dashboard/snapshot/`.
+servers:
+  - url: http://localhost:8000
+    description: Not deployed in v1 (reserved for a future HTTP layer)
+paths:
+  /meta:
+    get:
+      operationId: get_meta
+      summary: Snapshot freshness, data source and dbt test summary
+      responses:
+        "200":
+          description: Snapshot metadata
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Meta"}
+        "404": {$ref: "#/components/responses/SnapshotMissing"}
+  /countries:
+    get:
+      operationId: list_countries
+      summary: Countries in scope, with why each matters to Keppel / Timas
+      responses:
+        "200":
+          description: Countries sorted by country_code
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/Country"}
+  /power-profile:
+    get:
+      operationId: get_power_profile
+      summary: Yearly power profile per country (shares, gas TWh, carbon intensity, prices)
+      parameters:
+        - $ref: "#/components/parameters/Countries"
+        - $ref: "#/components/parameters/YearFrom"
+        - $ref: "#/components/parameters/YearTo"
+      responses:
+        "200":
+          description: Rows sorted by country_code, year. Unknown countries give an empty list.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/PowerProfileYear"}
+        "400": {$ref: "#/components/responses/BadRange"}
+  /power-profile/latest:
+    get:
+      operationId: get_latest_profile
+      summary: One row per country at that country's latest year
+      parameters:
+        - $ref: "#/components/parameters/Countries"
+      responses:
+        "200":
+          description: Rows sorted by country_code
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/PowerProfileYear"}
+  /fuel-mix/{country}:
+    get:
+      operationId: get_fuel_mix
+      summary: Generation by fuel per year for one country
+      parameters:
+        - name: country
+          in: path
+          required: true
+          schema: {type: string, pattern: "^[A-Z]{3}$", example: IDN}
+        - $ref: "#/components/parameters/YearFrom"
+        - $ref: "#/components/parameters/YearTo"
+      responses:
+        "200":
+          description: Rows sorted by year, display_order
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/FuelMixRow"}
+        "400": {$ref: "#/components/responses/BadRange"}
+  /prices/monthly:
+    get:
+      operationId: get_prices_monthly
+      summary: Monthly Brent, WTI and Henry Hub averages and the Brent–WTI spread
+      parameters:
+        - name: date_from
+          in: query
+          required: true
+          schema: {type: string, format: date, example: "2015-01-01"}
+        - name: date_to
+          in: query
+          required: true
+          schema: {type: string, format: date, example: "2025-12-31"}
+      responses:
+        "200":
+          description: Rows with date_from <= month_start <= date_to, sorted by month_start
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/PriceMonth"}
+        "400": {$ref: "#/components/responses/BadRange"}
+components:
+  parameters:
+    Countries:
+      name: countries
+      in: query
+      required: true
+      description: ISO-3166 alpha-3 codes. Empty list returns an empty result.
+      style: form
+      explode: false
+      schema:
+        type: array
+        items: {type: string, pattern: "^[A-Z]{3}$"}
+        example: [IDN, SGP]
+    YearFrom:
+      name: year_from
+      in: query
+      required: true
+      schema: {type: integer, minimum: 1990, example: 2015}
+    YearTo:
+      name: year_to
+      in: query
+      required: true
+      schema: {type: integer, minimum: 1990, example: 2025}
+  responses:
+    BadRange:
+      description: year_from > year_to or date_from > date_to (Python raises ValueError)
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+    SnapshotMissing:
+      description: dashboard/snapshot/meta.json not found (Python raises FileNotFoundError)
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+  schemas:
+    Error:
+      type: object
+      required: [detail]
+      properties:
+        detail: {type: string}
+    Meta:
+      type: object
+      required: [generated_at_utc, source, dbt, raw_tables, coverage]
+      properties:
+        generated_at_utc: {type: string, format: date-time}
+        source: {type: string, enum: [live, synthetic]}
+        dbt:
+          description: null when transform/target/run_results.json was missing at export time
+          oneOf:
+            - type: "null"
+            - type: object
+              required: [generated_at, pass, warn, error, skipped]
+              properties:
+                generated_at: {type: string, format: date-time}
+                pass: {type: integer, description: "dbt statuses pass + success"}
+                warn: {type: integer}
+                error: {type: integer, description: "dbt statuses error + fail"}
+                skipped: {type: integer}
+        raw_tables:
+          type: array
+          items:
+            type: object
+            required: [table, rows, loaded_at_utc]
+            properties:
+              table: {type: string, example: ember_generation_yearly}
+              rows: {type: integer}
+              loaded_at_utc: {type: string, format: date-time}
+        coverage:
+          type: object
+          required: [year_min, year_max, price_month_max]
+          properties:
+            year_min: {type: integer}
+            year_max: {type: integer}
+            price_month_max: {type: string, format: date}
+    Country:
+      type: object
+      required: [country_code, country_name, business_relevance]
+      properties:
+        country_code: {type: string, example: IDN}
+        country_name: {type: string, example: Indonesia}
+        business_relevance: {type: string}
+    PowerProfileYear:
+      type: object
+      required: [country_code, year]
+      properties:
+        country_code: {type: string}
+        country_name: {type: string}
+        business_relevance: {type: string}
+        year: {type: integer}
+        total_generation_twh: {type: [number, "null"]}
+        generation_growth_pct: {type: [number, "null"]}
+        fossil_share_pct: {type: [number, "null"]}
+        coal_share_pct: {type: [number, "null"]}
+        gas_share_pct: {type: [number, "null"]}
+        renewable_share_pct: {type: [number, "null"]}
+        wind_solar_share_pct: {type: [number, "null"]}
+        gas_generation_twh: {type: [number, "null"]}
+        gas_generation_change_twh: {type: [number, "null"]}
+        carbon_intensity_gco2_per_kwh: {type: [number, "null"]}
+        brent_avg_usd_per_bbl: {type: [number, "null"]}
+        henry_hub_avg_usd_per_mmbtu: {type: [number, "null"]}
+        is_price_year_partial: {type: boolean}
+    FuelMixRow:
+      type: object
+      required: [year, fuel_series, fuel_group, display_order]
+      properties:
+        year: {type: integer}
+        fuel_series: {type: string, example: Coal}
+        fuel_group: {type: string, enum: [fossil, clean, unmapped]}
+        generation_twh: {type: [number, "null"]}
+        share_of_generation_pct: {type: [number, "null"]}
+        display_order: {type: integer, description: "99 when the fuel is missing from the fuel_types seed"}
+    PriceMonth:
+      type: object
+      required: [month_start]
+      properties:
+        month_start: {type: string, format: date}
+        brent_avg_usd_per_bbl: {type: [number, "null"]}
+        wti_avg_usd_per_bbl: {type: [number, "null"]}
+        henry_hub_avg_usd_per_mmbtu: {type: [number, "null"]}
+        brent_wti_spread_usd_per_bbl: {type: [number, "null"]}
+        brent_min_usd_per_bbl: {type: [number, "null"]}
+        brent_max_usd_per_bbl: {type: [number, "null"]}
+        brent_trading_days: {type: integer}
