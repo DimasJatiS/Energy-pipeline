@@ -2,8 +2,7 @@
 
 **An ELT pipeline for ASEAN power-sector data and oil & gas prices: Python → AWS S3 → Snowflake → dbt, with data-quality gates and a daily GitHub Actions schedule.**
 
-<!-- replace <your-username> after pushing to GitHub -->
-![ci](https://github.com/<your-username>/asean-energy-pipeline/actions/workflows/ci.yml/badge.svg) ![pipeline](https://github.com/<your-username>/asean-energy-pipeline/actions/workflows/pipeline.yml/badge.svg)
+[![ci](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/ci.yml) [![pipeline](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/pipeline.yml/badge.svg)](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/pipeline.yml)
 
 It answers questions an energy infrastructure company or an oil & gas EPC contractor would ask every week:
 
@@ -126,6 +125,7 @@ The fixtures in `tests/fixtures/` are **synthetic** (seeded random, same shape a
    make load transform    # DuckDB
    ```
 2. **AWS S3.** Create a bucket in `ap-southeast-1`, block public access, and keep default encryption on. Create an IAM user for the pipeline with `infra/aws/pipeline-writer-policy.json` (write access to `raw/` only). Set `STORAGE_BACKEND=s3` and `S3_BUCKET`.
+   **No AWS account?** Any S3-compatible store works without code changes. For example **Backblaze B2**: put the B2 keyID and applicationKey in `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`, set `AWS_ENDPOINT_URL_S3=https://s3.<region>.backblazeb2.com` and `AWS_REGION=<region>` (repo variable `S3_ENDPOINT_URL` in Actions), and use the `s3compat://` stage in `setup.sql` section 4b/5b.
 3. **Snowflake.** Generate a key pair for the service user:
    ```bash
    openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out rsa_key.p8 -nocrypt

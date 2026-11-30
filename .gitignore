@@ -1,5 +1,6 @@
 # --- secrets: never commit ---
 .env
+.env.local
 .env.*
 !.env.example
 *.p8

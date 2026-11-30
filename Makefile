@@ -1,7 +1,8 @@
 PY ?= python
 WAREHOUSE_TARGET ?= duckdb
 DBT_TARGET ?= dev
-export DUCKDB_PATH ?= $(CURDIR)/data/warehouse.duckdb
+# abspath: loader runs from the root, dbt from transform/, so a relative path would split them
+export DUCKDB_PATH := $(abspath $(or $(DUCKDB_PATH),data/warehouse.duckdb))
 export DBT_PROFILES_DIR ?= $(CURDIR)/transform
 
 .PHONY: install fixtures demo ingest backfill load transform freshness test lint chaos docs clean

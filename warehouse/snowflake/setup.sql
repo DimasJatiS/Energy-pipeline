@@ -62,5 +62,16 @@ create stage if not exists s3_raw_stage
   storage_integration = s3_energy_raw
   file_format = ndjson_format;
 
+-- 4b/5b. Backblaze B2 instead of AWS S3: skip sections 4 and 5 above and run this.
+-- s3compat stages don't support storage integrations, so use a separate
+-- READ-ONLY B2 application key here (not the pipeline's write key).
+-- use role energy_pipeline_role; use warehouse energy_wh; use schema energy_db.raw;
+-- create file format if not exists ndjson_format type = json strip_outer_array = false;
+-- create stage if not exists s3_raw_stage
+--   url = 's3compat://<BUCKET>/raw/'
+--   endpoint = 's3.<B2_REGION>.backblazeb2.com'
+--   credentials = (aws_key_id = '<B2_READ_KEY_ID>' aws_secret_key = '<B2_READ_APP_KEY>')
+--   file_format = ndjson_format;
+
 -- 6. Smoke test: should list the files written by the ingestion step.
 list @s3_raw_stage/ember/;
