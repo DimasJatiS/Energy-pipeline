@@ -1,6 +1,6 @@
 # ASEAN Energy Data Pipeline
 
-**An ELT pipeline for ASEAN power-sector data and oil & gas prices: Python → S3-compatible object storage (Backblaze B2 / AWS S3) → Snowflake → dbt, with data-quality gates and a daily GitHub Actions schedule.**
+**An ELT pipeline for ASEAN power-sector data and oil & gas prices: Python → S3-compatible object storage (Backblaze B2 / AWS S3) → DuckDB → dbt (Snowflake optional), with data-quality gates and a daily GitHub Actions schedule.**
 
 [![ci](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/ci.yml) [![pipeline](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/pipeline.yml/badge.svg)](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/pipeline.yml)
 
@@ -184,22 +184,22 @@ The fixtures in `tests/fixtures/` are **synthetic** (seeded random, same shape a
    ```
 2. **AWS S3.** Create a bucket in `ap-southeast-1`, block public access, and keep default encryption on. Create an IAM user for the pipeline with `infra/aws/pipeline-writer-policy.json` (write access to `raw/` only). Set `STORAGE_BACKEND=s3` and `S3_BUCKET`.
    **No AWS account?** Any S3-compatible store works without code changes. For example **Backblaze B2**: put the B2 keyID and applicationKey in `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`, set `AWS_ENDPOINT_URL_S3=https://s3.<region>.backblazeb2.com` and `AWS_REGION=<region>` (repo variable `S3_ENDPOINT_URL` in Actions), and use the `s3compat://` stage in `setup.sql` section 4b/5b.
-3. **Snowflake.** Generate a key pair for the service user:
+3. **Snowflake (optional).** Skip this step to stay on DuckDB, the default. Generate a key pair for the service user:
    ```bash
    openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out rsa_key.p8 -nocrypt
    openssl rsa -in rsa_key.p8 -pubout -out rsa_key.pub
    ```
    Run `warehouse/snowflake/setup.sql` as ACCOUNTADMIN. It creates an XS warehouse with 60 s auto-suspend, a 20-credit resource monitor, a least-privilege role, a `TYPE=SERVICE` user, the storage integration and the stage. Then create the IAM role `snowflake-energy-raw-reader` with `infra/aws/snowflake-reader-policy.json`, plus a trust policy filled in from `DESC INTEGRATION` (`infra/aws/snowflake-trust-policy.json`). Test with `list @s3_raw_stage/ember/;`.
 4. **GitHub Actions.**
-   - Secrets: `EMBER_API_KEY`, `EIA_API_KEY`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_PRIVATE_KEY` (paste the whole PEM).
-   - Variables: `S3_BUCKET`, `AWS_REGION`, and optionally `WAREHOUSE_TARGET`.
+   - Secrets: `EMBER_API_KEY`, `EIA_API_KEY`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`. Only for Snowflake: `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_PRIVATE_KEY` (paste the whole PEM).
+   - Variables: `S3_BUCKET`, `AWS_REGION`, `S3_ENDPOINT_URL` (B2 only, must match the bucket's region), and optionally `WAREHOUSE_TARGET=snowflake`.
    - Run **pipeline → Run workflow → mode: backfill** once. After that the cron runs incrementally every day. If a scheduled run fails, the workflow opens a GitHub issue labelled `pipeline-failure`.
 
 ## Cost and free-tier notes (checked Nov 2026)
 
 - **AWS.** New accounts get up to $200 in credits on the Free plan, which ends after 6 months or when the credits run out. This pipeline writes a few MB a month, so S3 cost is close to zero. Set a billing alarm anyway.
-- **Snowflake.** The trial is 30 days or $400 of credits, whichever comes first. The XS warehouse with 60 s auto-suspend uses a tiny fraction of that, and the resource monitor is a hard stop.
-- **After the Snowflake trial ends**, set the repo variable `WAREHOUSE_TARGET=duckdb`. The daily job then rebuilds a DuckDB warehouse from the full S3 history and uploads it as a run artifact. The same dbt project runs on both adapters because the SQL is portable and dialect differences go through `dbt.dateadd` / `dbt.date_trunc`.
+- **DuckDB (default).** Free. The daily job rebuilds a DuckDB warehouse from the full S3 history and uploads it as a run artifact. The same dbt project runs on both adapters because the SQL is portable and dialect differences go through `dbt.dateadd` / `dbt.date_trunc`.
+- **Snowflake (optional).** Paid after a trial of 30 days or $400 of credits, whichever comes first. If you try it, the XS warehouse with 60 s auto-suspend uses a tiny fraction of that, and the resource monitor is a hard stop.
 - **GitHub.** Scheduled workflows in public repos are auto-disabled after 60 days without repository activity. Push a commit or re-enable the workflow.
 
 ## Design decisions

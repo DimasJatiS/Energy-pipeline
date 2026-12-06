@@ -14,10 +14,10 @@ on:
         options: [incremental, backfill]
         default: incremental
       warehouse:
-        description: snowflake (prod) or duckdb (free fallback, built from S3)
+        description: duckdb (default, free, built from S3) or snowflake (optional, needs Snowflake secrets)
         type: choice
-        options: [snowflake, duckdb]
-        default: snowflake
+        options: [duckdb, snowflake]
+        default: duckdb
 
 concurrency:
   group: pipeline        # never let two runs write to the warehouse at once
@@ -35,7 +35,7 @@ jobs:
       snapshot: ${{ steps.snapshot.outputs.exported }}
     env:
       MODE: ${{ inputs.mode || 'incremental' }}
-      WAREHOUSE_TARGET: ${{ inputs.warehouse || vars.WAREHOUSE_TARGET || 'snowflake' }}
+      WAREHOUSE_TARGET: ${{ inputs.warehouse || vars.WAREHOUSE_TARGET || 'duckdb' }}
       STORAGE_BACKEND: s3
       S3_BUCKET: ${{ vars.S3_BUCKET }}
       S3_PREFIX: raw
@@ -135,16 +135,18 @@ jobs:
               --body "Failed again: $url"
           fi
 
-  # Separate job: the push token never shares a runner with pip-installed or ingestion code.
+  # Separate job: the push key never shares a runner with pip-installed or ingestion code.
   publish-snapshot:
     needs: run
     if: needs.run.outputs.snapshot == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write
+      contents: read     # pushes with the deploy key, which is on the main ruleset's bypass list
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ssh-key: ${{ secrets.SNAPSHOT_DEPLOY_KEY }}
 
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
