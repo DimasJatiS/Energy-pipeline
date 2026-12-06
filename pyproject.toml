@@ -1,7 +1,7 @@
 [project]
 name = "asean-energy-pipeline"
 version = "1.0.0"
-description = "ELT pipeline for ASEAN power-sector and oil & gas price data: Python -> S3 -> Snowflake -> dbt, scheduled on GitHub Actions."
+description = "ELT pipeline for ASEAN power-sector and oil & gas price data: Python -> S3 -> DuckDB -> dbt, scheduled on GitHub Actions."
 requires-python = ">=3.11"
 
 [tool.ruff]

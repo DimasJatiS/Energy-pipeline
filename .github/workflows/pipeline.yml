@@ -14,10 +14,10 @@ on:
         options: [incremental, backfill]
         default: incremental
       warehouse:
-        description: snowflake (prod) or duckdb (free fallback, built from S3)
+        description: duckdb (default, free, built from S3) or snowflake (optional, needs Snowflake secrets)
         type: choice
-        options: [snowflake, duckdb]
-        default: snowflake
+        options: [duckdb, snowflake]
+        default: duckdb
 
 concurrency:
   group: pipeline        # never let two runs write to the warehouse at once
@@ -35,7 +35,7 @@ jobs:
       snapshot: ${{ steps.snapshot.outputs.exported }}
     env:
       MODE: ${{ inputs.mode || 'incremental' }}
-      WAREHOUSE_TARGET: ${{ inputs.warehouse || vars.WAREHOUSE_TARGET || 'snowflake' }}
+      WAREHOUSE_TARGET: ${{ inputs.warehouse || vars.WAREHOUSE_TARGET || 'duckdb' }}
       STORAGE_BACKEND: s3
       S3_BUCKET: ${{ vars.S3_BUCKET }}
       S3_PREFIX: raw
