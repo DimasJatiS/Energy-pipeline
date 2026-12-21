@@ -1,5 +1,5 @@
 """Load raw NDJSON files into a local DuckDB warehouse (dev, CI, and the
-zero-cost fallback once the Snowflake trial ends).
+daily scheduled run).
 
 Idempotent: every loaded file is recorded in raw._load_log and skipped on the
 next run, and each file is loaded inside its own transaction.
