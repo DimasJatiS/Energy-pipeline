@@ -1,6 +1,6 @@
 # ASEAN Energy Data Pipeline
 
-**An ELT pipeline for ASEAN power-sector data and oil & gas prices: Python → S3-compatible object storage (Backblaze B2 / AWS S3) → DuckDB → dbt (Snowflake optional), with data-quality gates and a daily GitHub Actions schedule.**
+**An ELT pipeline for ASEAN power-sector data and oil & gas prices: Python → S3-compatible object storage (Backblaze B2 / AWS S3) → DuckDB → dbt (an optional Snowflake target is written but not yet run), with data-quality gates and a daily GitHub Actions schedule.**
 
 [![ci](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/ci.yml) [![pipeline](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/pipeline.yml/badge.svg)](https://github.com/DimasJatiS/Energy-pipeline/actions/workflows/pipeline.yml)
 
@@ -85,10 +85,10 @@ flowchart LR
     subgraph Extract["Extract (Python)"]
         X[ingestion.cli<br/>retries · pagination ·<br/>schema contract]
     end
-    subgraph Lake["AWS S3 (raw, immutable)"]
+    subgraph Lake["S3-compatible storage: Backblaze B2 (raw, immutable)"]
         R[(raw/source/dataset/<br/>ingest_date=YYYY-MM-DD/<br/>*.ndjson + manifests)]
     end
-    subgraph WH["Snowflake (or DuckDB)"]
+    subgraph WH["DuckDB warehouse"]
         RAW[RAW<br/>untyped text tables]
         STG[staging<br/>typed · de-duplicated]
         INT[intermediate]
@@ -97,7 +97,7 @@ flowchart LR
     E --> X
     I --> X
     X --> R
-    R -- "COPY INTO<br/>external stage" --> RAW
+    R -- "load + _load_log" --> RAW
     RAW -- dbt --> STG --> INT --> MART
     GH[[GitHub Actions cron<br/>06:17 WIB daily]] -. orchestrates .-> X
     GH -.-> RAW
@@ -106,8 +106,8 @@ flowchart LR
 
 **Extract → Load → Transform**, each step independent and idempotent:
 
-1. **Extract** (`ingestion/`). Calls the Ember and EIA APIs with retries and exponential backoff on 429/5xx, and paginates the EIA responses. Each response is checked against a minimal schema contract, and the records are written unchanged to S3 as NDJSON with lineage columns (`_run_id`, `_ingested_at_utc`). Files are append-only. A JSON manifest records every run.
-2. **Load** (`loaders/`). `COPY INTO` reads from an S3 external stage, using a storage integration so no AWS keys are stored in Snowflake. Snowflake's load metadata means a file is never loaded twice. The DuckDB loader gets the same guarantee from a `_load_log` table.
+1. **Extract** (`ingestion/`). Calls the Ember and EIA APIs with retries and exponential backoff on 429/5xx, and paginates the EIA responses. Each response is checked against a minimal schema contract, and the records are written unchanged to S3-compatible storage (Backblaze B2 in my deployment) as NDJSON with lineage columns (`_run_id`, `_ingested_at_utc`). Files are append-only. A JSON manifest records every run.
+2. **Load** (`loaders/`). The DuckDB loader records every loaded file in a `_load_log` table and loads each file in its own transaction, so a file is never loaded twice. An optional Snowflake loader (`COPY INTO` from an external stage) is included in the code but has not been run against a live Snowflake account.
 3. **Transform** (`transform/`, dbt). Staging casts types and keeps the latest version of every business key. Marts compute shares, year-on-year changes, reconciliations and price aggregates. `dbt build` runs the tests node by node, so a failing test **skips every downstream model** and bad data never reaches the marts.
 
 ## Data sources
@@ -184,7 +184,7 @@ The fixtures in `tests/fixtures/` are **synthetic** (seeded random, same shape a
    ```
 2. **AWS S3.** Create a bucket in `ap-southeast-1`, block public access, and keep default encryption on. Create an IAM user for the pipeline with `infra/aws/pipeline-writer-policy.json` (write access to `raw/` only). Set `STORAGE_BACKEND=s3` and `S3_BUCKET`.
    **No AWS account?** Any S3-compatible store works without code changes. For example **Backblaze B2**: put the B2 keyID and applicationKey in `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`, set `AWS_ENDPOINT_URL_S3=https://s3.<region>.backblazeb2.com` and `AWS_REGION=<region>` (repo variable `S3_ENDPOINT_URL` in Actions), and use the `s3compat://` stage in `setup.sql` section 4b/5b.
-3. **Snowflake (optional).** Skip this step to stay on DuckDB, the default. Generate a key pair for the service user:
+3. **Snowflake (optional, untested).** The Snowflake path is written but has not been run against a live account; the daily pipeline runs on DuckDB. Skip this step to stay on DuckDB. Generate a key pair for the service user:
    ```bash
    openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out rsa_key.p8 -nocrypt
    openssl rsa -in rsa_key.p8 -pubout -out rsa_key.pub
@@ -207,9 +207,9 @@ The fixtures in `tests/fixtures/` are **synthetic** (seeded random, same shape a
 - **ELT with an immutable raw layer.** Every file in S3 is exactly what the API returned plus lineage, so history can be replayed or re-modelled without calling the APIs again.
 - **Raw columns are text; staging does the typing.** A schema surprise turns into a test failure with a clear message instead of a 3 a.m. load error.
 - **Overlapping extraction windows + de-dup in staging.** Ember and EIA revise recent history. Re-pulling the last 5 years / 24 months / 45 days and keeping the newest version per key handles revisions without any upsert logic in Python.
-- **One raw-table contract** (`loaders/contracts.py`) generates both the Snowflake `COPY INTO` SQL and the DuckDB inserts, so the two warehouses can't drift apart.
+- **One raw-table contract** (`loaders/contracts.py`) generates the DuckDB inserts and the (optional, untested) Snowflake `COPY INTO` SQL from one definition.
 - **Business rules live in seeds** (fuel taxonomy, plausible price bounds, why each country matters). Analysts can change them without touching SQL.
-- **Least privilege and no long-lived passwords.** S3 access is scoped to the `raw/` prefix, Snowflake reads S3 through a storage integration, and the Snowflake service user authenticates with a key pair.
+- **Least privilege.** API keys and storage credentials live in GitHub Secrets, API keys are scrubbed from request logs (`ingestion/http.py`), and the dashboard needs no credentials at all. `infra/aws/` contains IAM policies that scope an AWS user to the `raw/` prefix for anyone deploying on AWS.
 
 ## What I'd add next
 
