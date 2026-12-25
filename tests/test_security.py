@@ -71,6 +71,13 @@ def test_dependabot_watches_actions_and_pip():
     assert {u["package-ecosystem"] for u in cfg["updates"]} >= {"github-actions", "pip"}
 
 
+def test_dependabot_only_opens_needed_prs():
+    updates = yaml.safe_load((ROOT / ".github" / "dependabot.yml").read_text())["updates"]
+    # Our ranges already install the newest allowed version: raising the lower bound changes nothing.
+    assert all(u.get("versioning-strategy") == "increase-if-necessary" for u in updates if u["package-ecosystem"] == "pip")
+    assert all("groups" in u for u in updates if u["package-ecosystem"] == "github-actions")
+
+
 def test_csv_download_neutralises_spreadsheet_formulas():
     import export
     names = ["=HYPERLINK(\"http://x\")", "+1", "-2", "@SUM(A1)", "Singapore"]
