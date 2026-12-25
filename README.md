@@ -231,5 +231,5 @@ infra/aws/                   IAM policies (least privilege)
 scripts/                     fixtures, offline runner, chaos injector, dashboard snapshot export
 dashboard/                   Streamlit app, query layer, charts, committed CSV snapshot
 tests/                       pytest unit tests + synthetic API fixtures
-.github/workflows/           ci.yml (every push) and pipeline.yml (daily cron)
+.github/workflows/           ci.yml (every push), pipeline.yml (daily cron), audit.yml (weekly pip-audit)
 ```

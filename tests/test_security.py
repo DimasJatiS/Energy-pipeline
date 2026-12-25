@@ -78,6 +78,14 @@ def test_dependabot_only_opens_needed_prs():
     assert all("groups" in u for u in updates if u["package-ecosystem"] == "github-actions")
 
 
+def test_dependencies_are_audited_on_a_schedule():
+    # GitHub alerts need exact versions; our requirement files are ranges, so pip-audit resolves and checks them.
+    wf = yaml.safe_load((ROOT / ".github" / "workflows" / "audit.yml").read_text())
+    assert wf[True]["schedule"]  # YAML 1.1 reads the `on` key as True
+    assert any("pip-audit" in step.get("run", "") and "-r requirements-dev.txt" in step["run"]
+               for job in wf["jobs"].values() for step in job["steps"])
+
+
 def test_csv_download_neutralises_spreadsheet_formulas():
     import export
     names = ["=HYPERLINK(\"http://x\")", "+1", "-2", "@SUM(A1)", "Singapore"]
