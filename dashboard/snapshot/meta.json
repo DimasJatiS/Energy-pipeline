@@ -6,31 +6,31 @@
   },
   "dbt": {
     "error": 0,
-    "generated_at": "2026-12-28T02:55:12.734482Z",
+    "generated_at": "2026-12-29T04:42:45.042711Z",
     "pass": 71,
     "skipped": 0,
     "warn": 0
   },
-  "generated_at_utc": "2026-12-28T02:55:13Z",
+  "generated_at_utc": "2026-12-29T04:42:45Z",
   "raw_tables": [
     {
-      "loaded_at_utc": "2026-12-28T02:55:05",
-      "rows": 11508,
+      "loaded_at_utc": "2026-12-29T04:42:39",
+      "rows": 11587,
       "table": "eia_spot_prices_daily"
     },
     {
-      "loaded_at_utc": "2026-12-28T02:54:37",
-      "rows": 966,
+      "loaded_at_utc": "2026-12-29T04:42:10",
+      "rows": 996,
       "table": "ember_carbon_intensity_yearly"
     },
     {
-      "loaded_at_utc": "2026-12-28T02:53:41",
-      "rows": 50653,
+      "loaded_at_utc": "2026-12-29T04:41:20",
+      "rows": 52177,
       "table": "ember_generation_monthly"
     },
     {
-      "loaded_at_utc": "2026-12-28T02:52:46",
-      "rows": 14782,
+      "loaded_at_utc": "2026-12-29T04:40:27",
+      "rows": 15241,
       "table": "ember_generation_yearly"
     }
   ],
